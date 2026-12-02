@@ -1,0 +1,12 @@
+[Unit]
+Description=VGU Campus Navigation
+After=network.target
+
+[Service]
+User=campus
+WorkingDirectory=/opt/campus_navigation
+ExecStart=/opt/campus_navigation/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

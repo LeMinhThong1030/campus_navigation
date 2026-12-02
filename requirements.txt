@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+bcrypt
+pytest
+httpx
+networkx
