@@ -15,9 +15,10 @@ AI will be used as a tutoring tool primarily, each member has a duty to understa
 | Le Minh Thong      | Back-end support + presenter | Login/friends screens, server, presenter #1 |
 | Huynh Huu Triet    | Back-end main                | Map data, routing algorithms                |
 | Nguyen Le Anh Tien | Back-end support + presenter | Distance/ETA, route screens, presenter #2   |
+
 The two presenters will not just have the responsibilities to present their parts, they also have to do pair-programming with their respective back-end programmers to better understand the system. The goal is to give every one opportunities to learn what is relevant to their majors.
 ## Planned Features
-> 🚧 This project is in early development. Features are grouped by priority and will be ticked off as they are completed.
+> This project is in early development. Features are grouped by priority and will be ticked off as they are completed.
 ### Must have (core)
 
 **Map and search**: *Front-end*
