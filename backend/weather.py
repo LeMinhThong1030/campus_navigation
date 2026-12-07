@@ -1,15 +1,14 @@
-CAMPUS_LAT = 11.1065
-CAMPUS_LNG = 106.6136
-CACHE_SECONDS = 900
+import requests
 
+# Getting weather using OpenMeteo
+# Coordinates for Berlin, Germany
+LAT = 52.52
+LON = 13.40
 
-def current_weather() -> dict:
-    raise NotImplementedError
+url = f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}&current_weather=true"
+response = requests.get(url)
+data = response.json()
 
-
-def is_raining() -> bool:
-    raise NotImplementedError
-
-
-def edge_cost(edge: dict, raining: bool) -> float:
-    raise NotImplementedError
+current = data['current_weather']
+print(f"Temperature: {current['temperature']}°C")
+print(f"Wind Speed: {current['windspeed']} km/h")   
