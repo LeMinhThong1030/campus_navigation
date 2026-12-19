@@ -6,7 +6,9 @@
         graphGeojson.py for graphing Edges and Point of Interests (POIs)
             Defined class Edge and Location
             Finished getNodeId(), getEdges()
-            Working getLocations()
-            Plan to:
-                -Grasping and implementing Dijkstra Algorithm
-                -Finishing findCentroid(), then getLocations() 
+            Working on getLocations()
+        Down to two libraries: fastapi and uvicorn
+
+    Plan to:
+        -Grasping and implementing Dijkstra Algorithm
+        -Finishing findCentroid(), then getLocations() 
