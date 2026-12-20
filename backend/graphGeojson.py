@@ -3,6 +3,11 @@ from dataclasses import dataclass
 import json
 import math
 
+"""
+data.geojson list coordinates in [lon, lat] format,
+the functions reverse to use [lat, lon] format.
+"""
+
 @dataclass
 class Edge:
     from_node: str
@@ -51,58 +56,161 @@ def haversine(lat1, lon1, lat2, lon2):
 
     return distance
 
+# Get the centroid coordinates of polygon type
+def polygonCentroid(vertices: list) -> list:
+    centroid = [0, 0] # Set centroid coordinates to the origin [0, 0]
+    n = len(vertices)
+    signedArea = 0.0
+
+    # Extract vertices pairs
+    for i in range(n):
+        x0 = vertices[i][1]
+        y0 = vertices[i][0]
+        x1 = vertices[(i+1)%n][1]
+        y1 = vertices[(i+1)%n][0]
+
+        # Calculate areas going couter-clockwise and clockwise
+        A = (x0 * y1) - (x1 * y0)
+        triArea = A * 0.5
+
+        # Then sums those value up to cancel out overlapped areas to get the polygon area
+        signedArea += triArea
+
+        # Calculate the centroid of each triangles, then its weighted sum 
+        centroid[0] += ((x0 + x1) / 3) * triArea
+        centroid[1] += ((y0 + y1) / 3) * triArea 
+
+    avgLat, avgLon = 0, 0
+    # Accounting for vertices arranged in a straight line,
+    # self-intersecting polygon and merging vertices
+    if abs(signedArea) == 0:
+        avgLat = 0
+        avgLon = 0
+        for vec in vertices:
+            avgLat += vec[1]
+            avgLat += vec[0]
+        return [avgLat/n, avgLon/n]
+    
+    # Calculate the centroid of polygon
+    centroid[0] /= signedArea
+    centroid[1] /= signedArea
+
+    return centroid
+
+# Get the centroid coordinates from the largest polygon
+def multiPolygonCentroid(polygons: list):
+    maxSignedArea = -1.0
+    maxPoly = []
+    for poly in polygons:
+        if not poly:
+            continue
+        for vertices in poly:
+            # Find polygon area:
+            n = len(vertices)
+            signedArea = 0.0
+            for i in range(n):
+                x0 = vertices[i][1]
+                y0 = vertices[i][0]
+                x1 = vertices[(i+1)%n][1]
+                y1 = vertices[(i+1)%n][0]
+
+                # Calculate areas going couter-clockwise and clockwise
+                A = (x0 * y1) - (x1 * y0)
+                triArea = A * 0.5
+
+                # Then sums those value up to cancel out overlapped areas to get the polygon area
+                signedArea += triArea
+
+            #Find the largest polygon:
+            if maxSignedArea < abs(signedArea):
+                maxPoly = vertices
+                maxSignedArea = signedArea
+
+    # Return origin coordinates if find no poly
+    if not maxPoly:
+        return [0.0, 0.0]
+    
+    return polygonCentroid(maxPoly) 
+
+# Get node id from vertex
 def getNodeId(coord: list) -> dict:
-    for c in coord:
-        # Get latitude and longtitude
-        lon, lat = c[0], c[1] 
-        # Make node id by the format "latitude,longtitude"
-        # rounded to 6-decimal precisions to dectect intersection merging.
-        id = f"{lat:.6f},{lon:.6f}"  
+
+    # Get latitude and longtitude
+    lat, lon = coord[1], coord[0] 
+    # Make node id by the format "latitude,longtitude"
+    # rounded to 6-decimal precisions to dectect intersection merging.
+    id = f"{lat:.6f},{lon:.6f}"  
     return id
 
 def getEdges():
-
+    edges = []
     for feat in features:
         geometry = feat.get("geometry")
         properties = feat.get("properties")
         if geometry.get("type") == "LineString":
             coordinates = geometry.get("coordinates")
-            index = 0
-            for _ in range(len(coordinates)-1):
+
+            coord_len = len(coordinates)
+            for i in range(coord_len):
+
+                # Get adjacent node pairs
+                node = coordinates[i]
+                next_node = coordinates[(i+1)%coord_len]
+
                 edge = Edge()
+                # Get first node
+                edge.from_node = getNodeId(node)
+                lat1, lon1 = node[1], node[0]
 
-                # Pass in initial element of 'coordinates' to get node_id
-                edge.from_node = getNodeId(coordinates[index])
+                # Get the next node
+                edge.to_node = getNodeId(next_node)
+                lat2, lon2 = next_node[1], next_node[0]
 
-                # Extract latitude and longtitude from the inital element
-                lat1, lon1 = coordinates[index][1], coordinates[index][0]
-
-                # Get the next adjacent node_id
-                index += 1
-                edge.to_node = getNodeId(coordinates[index])
-
-                # Extract the adjacent node values
-                lat2, lon2 = coordinates[index][1], coordinates[index][0]
-
-                # Calculate the distance between two nodes in the iterate.
+                # Calculate the distance between the adjacent nodes.
                 edge.distance = haversine(lat1, lon1, lat2, lon2)
 
-            # Extract other basic attributes
-            edge.osm_id = properties.get("@id", "unknown")
-            edge.covered = properties.get("covered", False)
-            edge.highway = properties.get("highway", "unknown")
-            edge.surface = properties.get("surface", "unknown")
-            edge.width = properties.get("width", "unknown")
+                # Extract other basic attributes
+                edge.osm_id = properties.get("@id", "unknown")
+                edge.covered = properties.get("covered", False)
+                edge.highway = properties.get("highway", "unknown")
+                edge.surface = properties.get("surface", "unknown")
+                edge.width = properties.get("width", "unknown")
+
+                # Order the objects in a list
+                edges.append(edge)
+    return edges
 
 def getLocationName(properties: dict) -> str:
     if properties.get("alt_name"):
         return properties.get("alt_name")
     return properties.get("name")
+
 def getLocations():
+    locations = []
     for feat in features:
         geometry = feat.get("geometry")
         properties = feat.get("properties")
         if not geometry.get("type") == "LineString":
+            coordinates = geometry.get("cooridnates")
+    
+            # Calculate the centroid coordinates
+            if geometry.get("type") == "Polygon":
+                centroid = polygonCentroid(coordinates)
+            elif geometry.get("type") == "MultiPolygon":
+                centroid = multiPolygonCentroid(coordinates)
+
+            # Initialize location object
             location = Location()
             location.id = properties.get("@id", "unknown")
-    pass
+            location.lat = centroid[0]
+            location.lon = centroid[1]
+            location.node_id = getNodeId(centroid)
+            location.osm_id = properties.get("@id", "unknown")
+
+            # A location can have multipolygon property by of type Polygon,
+            # indicating they are a subset of a larger structure
+            location.type = properties.get("type")
+
+            # Organize the objects in a list:
+            locations.append(location)
+    return locations
