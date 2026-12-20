@@ -186,6 +186,8 @@ def getEdges():
 
                 # Extract other basic attributes
                 edge.osm_id = properties.get("@id", "unknown")
+                if properties.get("covered") == "no":
+                    edge.covered = False
                 edge.covered = properties.get("covered", False)
                 edge.highway = properties.get("highway", "unknown")
                 edge.surface = properties.get("surface", "unknown")
@@ -197,10 +199,11 @@ def getEdges():
 
 def getLocationName(properties: dict) -> str:
     if properties.get("alt_name"):
-        return properties.get("alt_name")
+        return properties["alt_name"]
     elif properties.get("name"):
-        return properties.get("name")
-    return None
+        return properties["name"]
+    else:
+        return None
 
 def getLocations():
     locations = []
@@ -221,6 +224,8 @@ def getLocations():
                 centroid = [coordinates[1], coordinates[0]]
 
             # Initialize location object
+            if not getLocationName(properties):
+                continue
             location = Location()
             location.name = getLocationName(properties)
             location.lat = centroid[0]
@@ -231,7 +236,10 @@ def getLocations():
 
             # A location can have multipolygon property by of type Polygon,
             # indicating they are a subset of a larger structure
-            location.type = properties.get("type")
+            if properties.get("type"):
+                location.type = properties["type"]
+            else:
+                location.type = geometry["type"]
 
             # Organize the objects in a list:
             locations.append(location)
