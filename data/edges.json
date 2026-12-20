@@ -345,7 +345,7 @@
       "to_node": "11.107821,106.611008",
       "distance": 9.294195791834001,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -355,7 +355,7 @@
       "to_node": "11.107871,106.611134",
       "distance": 14.84645869922633,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -365,7 +365,7 @@
       "to_node": "11.107973,106.611422",
       "distance": 33.41591818645596,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -375,7 +375,7 @@
       "to_node": "11.108164,106.611960",
       "distance": 62.442708460553675,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -385,7 +385,7 @@
       "to_node": "11.108383,106.612577",
       "distance": 71.5627201745024,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -395,7 +395,7 @@
       "to_node": "11.108386,106.612601",
       "distance": 2.6466735968603867,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -405,7 +405,7 @@
       "to_node": "11.108384,106.612621",
       "distance": 2.1979025000044117,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -415,7 +415,7 @@
       "to_node": "11.108373,106.612637",
       "distance": 2.1992943466753787,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -425,7 +425,7 @@
       "to_node": "11.108312,106.612673",
       "distance": 7.8066660464317374,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -435,7 +435,7 @@
       "to_node": "11.108145,106.612727",
       "distance": 19.53819208540332,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -445,7 +445,7 @@
       "to_node": "11.108119,106.612736",
       "distance": 3.0006987006118995,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -455,7 +455,7 @@
       "to_node": "11.108100,106.612743",
       "distance": 2.2461203540852996,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -465,7 +465,7 @@
       "to_node": "11.107839,106.612073",
       "distance": 78.59817554561543,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -475,7 +475,7 @@
       "to_node": "11.107516,106.611253",
       "distance": 96.44772913700592,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -485,7 +485,7 @@
       "to_node": "11.107471,106.611139",
       "distance": 13.401082310411672,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -495,7 +495,7 @@
       "to_node": "11.107438,106.611053",
       "distance": 10.035138844303955,
       "osm_id": "way/899817744",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -815,7 +815,7 @@
       "to_node": "11.108787,106.618036",
       "distance": 195.05138542542488,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -825,7 +825,7 @@
       "to_node": "11.109119,106.618537",
       "distance": 65.94248191044964,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -835,7 +835,7 @@
       "to_node": "11.109229,106.618702",
       "distance": 21.81951087690876,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -845,7 +845,7 @@
       "to_node": "11.109264,106.618735",
       "distance": 5.224133592431589,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -855,7 +855,7 @@
       "to_node": "11.109314,106.618748",
       "distance": 5.81608333840914,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -865,7 +865,7 @@
       "to_node": "11.109367,106.618743",
       "distance": 5.944840389591052,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -875,7 +875,7 @@
       "to_node": "11.109407,106.618713",
       "distance": 5.500587300108696,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -885,7 +885,7 @@
       "to_node": "11.109436,106.618691",
       "distance": 4.018504236713098,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -895,7 +895,7 @@
       "to_node": "11.109436,106.618651",
       "distance": 4.42991628544028,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -905,7 +905,7 @@
       "to_node": "11.109394,106.618615",
       "distance": 6.0965620293606895,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -915,7 +915,7 @@
       "to_node": "11.109338,106.618621",
       "distance": 6.244698490671289,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -925,7 +925,7 @@
       "to_node": "11.109314,106.618664",
       "distance": 5.420672721577896,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -935,7 +935,7 @@
       "to_node": "11.109322,106.618718",
       "distance": 5.978717255740463,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -945,7 +945,7 @@
       "to_node": "11.109367,106.618743",
       "distance": 5.697420634504267,
       "osm_id": "way/1092926982",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -955,7 +955,7 @@
       "to_node": "11.109272,106.618615",
       "distance": 7.418774290908447,
       "osm_id": "way/1092926983",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -965,7 +965,7 @@
       "to_node": "11.109230,106.618600",
       "distance": 4.867999058232604,
       "osm_id": "way/1092926983",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -975,7 +975,7 @@
       "to_node": "11.109181,106.618583",
       "distance": 5.791183977960685,
       "osm_id": "way/1092926983",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -985,7 +985,7 @@
       "to_node": "11.109119,106.618537",
       "distance": 8.555880861533028,
       "osm_id": "way/1092926983",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -995,7 +995,7 @@
       "to_node": "11.108869,106.617984",
       "distance": 10.778697548762015,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1005,7 +1005,7 @@
       "to_node": "11.109051,106.617871",
       "distance": 23.644445916518624,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1015,7 +1015,7 @@
       "to_node": "11.109121,106.617827",
       "distance": 9.148898692414168,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1025,7 +1025,7 @@
       "to_node": "11.109394,106.617656",
       "distance": 35.67536426987896,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1035,7 +1035,7 @@
       "to_node": "11.109583,106.618111",
       "distance": 53.93207398991828,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1045,7 +1045,7 @@
       "to_node": "11.109583,106.618152",
       "distance": 4.440825182013963,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1055,7 +1055,7 @@
       "to_node": "11.109567,106.618217",
       "distance": 7.311973033593257,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1065,7 +1065,7 @@
       "to_node": "11.109524,106.618241",
       "distance": 5.424108197576897,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1075,7 +1075,7 @@
       "to_node": "11.109474,106.618255",
       "distance": 5.81885603190241,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1085,7 +1085,7 @@
       "to_node": "11.109440,106.618250",
       "distance": 3.7333757876257683,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1095,7 +1095,7 @@
       "to_node": "11.109421,106.618247",
       "distance": 2.2384817749867065,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1105,7 +1105,7 @@
       "to_node": "11.109375,106.618214",
       "distance": 6.160163725934152,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1115,7 +1115,7 @@
       "to_node": "11.109121,106.617827",
       "distance": 50.86239967274438,
       "osm_id": "way/1092926984",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1125,7 +1125,7 @@
       "to_node": "11.108833,106.617344",
       "distance": 61.637630359538576,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1135,7 +1135,7 @@
       "to_node": "11.108829,106.617314",
       "distance": 3.2818016523308082,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1145,7 +1145,7 @@
       "to_node": "11.108825,106.617285",
       "distance": 3.281801694928297,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1155,7 +1155,7 @@
       "to_node": "11.108854,106.617168",
       "distance": 13.132936049635186,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1165,7 +1165,7 @@
       "to_node": "11.108894,106.617134",
       "distance": 5.826068258574173,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1175,7 +1175,7 @@
       "to_node": "11.108915,106.617116",
       "distance": 2.9906493966469307,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1185,7 +1185,7 @@
       "to_node": "11.109027,106.617068",
       "distance": 13.509398171169275,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1195,7 +1195,7 @@
       "to_node": "11.109139,106.617070",
       "distance": 12.423966625924097,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1205,7 +1205,7 @@
       "to_node": "11.109170,106.617096",
       "distance": 4.4354847518609,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1215,7 +1215,7 @@
       "to_node": "11.109203,106.617122",
       "distance": 4.6233170967602355,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1225,7 +1225,7 @@
       "to_node": "11.109248,106.617182",
       "distance": 8.218895392822692,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1235,7 +1235,7 @@
       "to_node": "11.109394,106.617656",
       "distance": 54.24811218666931,
       "osm_id": "way/1092926985",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1245,7 +1245,7 @@
       "to_node": "11.109227,106.616099",
       "distance": 6.857016816341025,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1255,7 +1255,7 @@
       "to_node": "11.109261,106.616433",
       "distance": 36.67941979825311,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1265,7 +1265,7 @@
       "to_node": "11.109298,106.616769",
       "distance": 36.93862924365398,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1275,7 +1275,7 @@
       "to_node": "11.108944,106.616553",
       "distance": 45.983527339392055,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1285,7 +1285,7 @@
       "to_node": "11.108594,106.616339",
       "distance": 45.35746150798698,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1295,7 +1295,7 @@
       "to_node": "11.108509,106.616717",
       "distance": 42.30584492276002,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1305,7 +1305,7 @@
       "to_node": "11.108388,106.617273",
       "distance": 62.11161073697034,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1315,7 +1315,7 @@
       "to_node": "11.108869,106.617984",
       "distance": 94.24648180856485,
       "osm_id": "way/1092926986",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1325,7 +1325,7 @@
       "to_node": "11.108118,106.616848",
       "distance": 45.7604922312991,
       "osm_id": "way/1092926987",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1335,7 +1335,7 @@
       "to_node": "11.107907,106.616518",
       "distance": 42.933721992724536,
       "osm_id": "way/1092926987",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1345,7 +1345,7 @@
       "to_node": "11.108234,106.617031",
       "distance": 23.804583518056326,
       "osm_id": "way/1092926988",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1355,7 +1355,7 @@
       "to_node": "11.108388,106.617273",
       "distance": 31.523359531650378,
       "osm_id": "way/1092926988",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1365,7 +1365,7 @@
       "to_node": "11.108564,106.616279",
       "distance": 7.420481531590447,
       "osm_id": "way/1092926989",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1375,7 +1375,7 @@
       "to_node": "11.108840,106.617075",
       "distance": 53.65422635215792,
       "osm_id": "way/1092926990",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1385,7 +1385,7 @@
       "to_node": "11.108894,106.617134",
       "distance": 8.833295721138287,
       "osm_id": "way/1092926990",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1395,7 +1395,7 @@
       "to_node": "11.109194,106.617035",
       "distance": 31.255420789754123,
       "osm_id": "way/1092926991",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1405,7 +1405,7 @@
       "to_node": "11.109170,106.617096",
       "distance": 7.122087221461116,
       "osm_id": "way/1092926991",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1415,7 +1415,7 @@
       "to_node": "11.109244,106.618553",
       "distance": 74.79676436487239,
       "osm_id": "way/1092926992",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1425,7 +1425,7 @@
       "to_node": "11.109230,106.618600",
       "distance": 5.369748063758278,
       "osm_id": "way/1092926992",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1435,7 +1435,7 @@
       "to_node": "11.109362,106.618332",
       "distance": 27.492900088579702,
       "osm_id": "way/1092926993",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1445,7 +1445,7 @@
       "to_node": "11.109321,106.618270",
       "distance": 8.104329577880137,
       "osm_id": "way/1092926993",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1455,7 +1455,7 @@
       "to_node": "11.109051,106.617871",
       "distance": 52.93765951952556,
       "osm_id": "way/1092926993",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1465,7 +1465,7 @@
       "to_node": "11.109321,106.618270",
       "distance": 8.65254509700064,
       "osm_id": "way/1092926994",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1475,7 +1475,7 @@
       "to_node": "11.109404,106.618310",
       "distance": 7.745646753963371,
       "osm_id": "way/1092926995",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1485,7 +1485,7 @@
       "to_node": "11.108888,106.617034",
       "distance": 7.014916029673641,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1495,7 +1495,7 @@
       "to_node": "11.108956,106.617001",
       "distance": 8.37801109772102,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1505,7 +1505,7 @@
       "to_node": "11.109035,106.616994",
       "distance": 8.818492812246003,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1515,7 +1515,7 @@
       "to_node": "11.109114,106.616998",
       "distance": 8.781587369926438,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1525,7 +1525,7 @@
       "to_node": "11.109194,106.617035",
       "distance": 9.716248637965945,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1535,7 +1535,7 @@
       "to_node": "11.109257,106.617092",
       "distance": 9.38018689625696,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1545,7 +1545,7 @@
       "to_node": "11.109306,106.617168",
       "distance": 9.852685820808949,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1555,7 +1555,7 @@
       "to_node": "11.109511,106.617724",
       "distance": 64.82902133569088,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1565,7 +1565,7 @@
       "to_node": "11.109643,106.618088",
       "distance": 42.40838877640482,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1575,7 +1575,7 @@
       "to_node": "11.109651,106.618146",
       "distance": 6.315687786641139,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1585,7 +1585,7 @@
       "to_node": "11.109639,106.618206",
       "distance": 6.771241415665617,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1595,7 +1595,7 @@
       "to_node": "11.109618,106.618251",
       "distance": 5.412251805787003,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1605,7 +1605,7 @@
       "to_node": "11.109572,106.618291",
       "distance": 6.6476377903064465,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1615,7 +1615,7 @@
       "to_node": "11.109520,106.618312",
       "distance": 6.308043210116726,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1625,7 +1625,7 @@
       "to_node": "11.109460,106.618326",
       "distance": 6.808415359158486,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1635,7 +1635,7 @@
       "to_node": "11.109404,106.618310",
       "distance": 6.491371183435699,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1645,7 +1645,7 @@
       "to_node": "11.109321,106.618270",
       "distance": 10.23545243276642,
       "osm_id": "way/1092926996",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1655,7 +1655,7 @@
       "to_node": "11.108688,106.617309",
       "distance": 73.3823421928214,
       "osm_id": "way/1092926997",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1665,7 +1665,7 @@
       "to_node": "11.108795,106.617125",
       "distance": 7.36312098300062,
       "osm_id": "way/1092926998",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1675,7 +1675,7 @@
       "to_node": "11.108769,106.617178",
       "distance": 6.538789399872828,
       "osm_id": "way/1092926998",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1685,7 +1685,7 @@
       "to_node": "11.108746,106.617320",
       "distance": 15.626319244971377,
       "osm_id": "way/1092926998",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1695,7 +1695,7 @@
       "to_node": "11.108829,106.617314",
       "distance": 9.235504272878295,
       "osm_id": "way/1092926998",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1705,7 +1705,7 @@
       "to_node": "11.108688,106.617309",
       "distance": 33.55327025996922,
       "osm_id": "way/1092926999",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1715,7 +1715,7 @@
       "to_node": "11.108746,106.617320",
       "distance": 6.543185954669486,
       "osm_id": "way/1092926999",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1725,7 +1725,7 @@
       "to_node": "11.109219,106.616449",
       "distance": 5.066374163641015,
       "osm_id": "way/1092927000",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1735,7 +1735,7 @@
       "to_node": "11.108978,106.616540",
       "distance": 28.493941060398065,
       "osm_id": "way/1092927000",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1745,7 +1745,7 @@
       "to_node": "11.108944,106.616553",
       "distance": 4.090063314048736,
       "osm_id": "way/1092927000",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1755,7 +1755,7 @@
       "to_node": "11.109072,106.616436",
       "distance": 16.316580551735758,
       "osm_id": "way/1092927001",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1765,7 +1765,7 @@
       "to_node": "11.108978,106.616540",
       "distance": 15.395328426268575,
       "osm_id": "way/1092927001",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1805,7 +1805,7 @@
       "to_node": "11.108833,106.613609",
       "distance": 16.15155593197338,
       "osm_id": "way/1092927004",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -1815,7 +1815,7 @@
       "to_node": "11.108450,106.613753",
       "distance": 116.85235871417079,
       "osm_id": "way/1092927005",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -1825,7 +1825,7 @@
       "to_node": "11.108796,106.614752",
       "distance": 115.64235471094769,
       "osm_id": "way/1092927005",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -1835,7 +1835,7 @@
       "to_node": "11.108515,106.614859",
       "distance": 33.33764647955465,
       "osm_id": "way/1092927005",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -1845,7 +1845,7 @@
       "to_node": "11.107646,106.615189",
       "distance": 103.22249393322639,
       "osm_id": "way/1092927005",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -1855,7 +1855,7 @@
       "to_node": "11.106844,106.615494",
       "distance": 95.140009144892,
       "osm_id": "way/1092927005",
-      "covered": "no",
+      "covered": false,
       "highway": "service",
       "surface": "unknown",
       "width": "unknown"
@@ -1865,7 +1865,7 @@
       "to_node": "11.105797,106.615893",
       "distance": 124.34879280374312,
       "osm_id": "way/1092927006",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -2055,7 +2055,7 @@
       "to_node": "11.108450,106.613753",
       "distance": 11.858853641058655,
       "osm_id": "way/1124362961",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -2065,7 +2065,7 @@
       "to_node": "11.107892,106.613957",
       "distance": 65.90560264611322,
       "osm_id": "way/1124362961",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -2075,7 +2075,7 @@
       "to_node": "11.108550,106.613715",
       "distance": 33.582261310751434,
       "osm_id": "way/1124362962",
-      "covered": "no",
+      "covered": false,
       "highway": "footway",
       "surface": "unknown",
       "width": "unknown"
@@ -2085,7 +2085,7 @@
       "to_node": "11.105837,106.613982",
       "distance": 39.85968320302273,
       "osm_id": "way/1191706098",
-      "covered": "no",
+      "covered": false,
       "highway": "path",
       "surface": "unknown",
       "width": "unknown"
@@ -2095,7 +2095,7 @@
       "to_node": "11.105958,106.614322",
       "distance": 39.48972404245022,
       "osm_id": "way/1191706098",
-      "covered": "no",
+      "covered": false,
       "highway": "path",
       "surface": "unknown",
       "width": "unknown"
@@ -2105,7 +2105,7 @@
       "to_node": "11.105916,106.613666",
       "distance": 10.47749619091927,
       "osm_id": "way/1191706099",
-      "covered": "no",
+      "covered": false,
       "highway": "path",
       "surface": "unknown",
       "width": "unknown"
@@ -2115,7 +2115,7 @@
       "to_node": "11.105837,106.613982",
       "distance": 47.12109320147904,
       "osm_id": "way/1191706100",
-      "covered": "no",
+      "covered": false,
       "highway": "path",
       "surface": "unknown",
       "width": "unknown"
@@ -2125,7 +2125,7 @@
       "to_node": "11.105612,106.613770",
       "distance": 9.535577062148425,
       "osm_id": "way/1191706101",
-      "covered": "no",
+      "covered": false,
       "highway": "path",
       "surface": "unknown",
       "width": "unknown"
@@ -2135,7 +2135,7 @@
       "to_node": "11.107291,106.612422",
       "distance": 80.55686917976828,
       "osm_id": "way/1305740365",
-      "covered": "no",
+      "covered": false,
       "highway": "path",
       "surface": "concrete",
       "width": "unknown"
@@ -2545,7 +2545,7 @@
       "to_node": "11.107839,106.612073",
       "distance": 38.25401928592825,
       "osm_id": "way/1316619215",
-      "covered": "no",
+      "covered": false,
       "highway": "path",
       "surface": "unknown",
       "width": "unknown"

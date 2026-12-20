@@ -188,7 +188,8 @@ def getEdges():
                 edge.osm_id = properties.get("@id", "unknown")
                 if properties.get("covered") == "no":
                     edge.covered = False
-                edge.covered = properties.get("covered", False)
+                else:
+                    edge.covered = properties.get("covered", False)
                 edge.highway = properties.get("highway", "unknown")
                 edge.surface = properties.get("surface", "unknown")
                 edge.width = properties.get("width", "unknown")
