@@ -140,13 +140,18 @@ def getNodeId(coord: list) -> str:
     return id
 
 # Snap location node to the nearest node
-def getNearestNodeId(coord: list) -> str:
+def getNearestNodeId(coord: list, nodes: dict) -> str:
     id = getNodeId(coord)
-
-    for key in nodes:
-        if id in key:
-            return id
+    lat = coord[1]
+    lon = coord[0]
+    nearest_dist = float("inf")
+    for node_id, c in nodes.items():
+        dist = haversine(lat, lon, c[0], c[1])
+        if nearest_dist > dist:
+            nearest_dist = dist
+            id = node_id
     return id
+
 def getEdges():
     edges = []
     for feat in features:
@@ -220,7 +225,7 @@ def getLocations():
             location.lat = centroid[0]
             location.lon = centroid[1]
             node = [location.lon, location.lat]
-            location.node_id = getNearestNodeId(node)
+            location.node_id = getNearestNodeId(coord=node, nodes=nodes)
             location.osm_id = properties.get("@id", "unknown")
 
             # A location can have multipolygon property by of type Polygon,
