@@ -19,11 +19,12 @@
 
 261220
     Finished:
-        polygonCentroid() to calculate the centroid of a structure
-        multiPolygonCentroid() to calculate the centroid of the largest polygon of a structure
-        getLocations() to read and return a list of location/POI objects
+        polygonCentroid() to calculate the centroid of a structure.
+        multiPolygonCentroid() to calculate the centroid of the largest polygon of a structure.
+        getLocations() to read and return a list of location/POI objects.
         exportEdgesJson() to generate and export edges.
         exportLocationsJson() to generate and export locations.
+        exportNodesJson() to generate node id along with its coordinates.
     
     Plan to:
         Implement Dijkstra's algorithm
