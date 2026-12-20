@@ -85,12 +85,12 @@ def polygonCentroid(vertices: list) -> list:
     avgLat, avgLon = 0, 0
     # Accounting for vertices arranged in a straight line,
     # self-intersecting polygon and merging vertices
-    if abs(signedArea) == 0:
+    if abs(signedArea) < 1e-12:
         avgLat = 0
         avgLon = 0
         for vec in vertices:
             avgLat += vec[1]
-            avgLat += vec[0]
+            avgLon += vec[0]
         return [avgLat/n, avgLon/n]
     
     # Calculate the centroid of polygon
@@ -127,7 +127,7 @@ def multiPolygonCentroid(polygons: list):
                 maxPolygon = vertices
                 maxSignedArea = signedArea
         
-        return polygonCentroid(maxPolygon) 
+    return polygonCentroid(maxPolygon) 
 
 # Get node id from vertex
 def getNodeId(coord: list) -> str:
@@ -140,12 +140,12 @@ def getNodeId(coord: list) -> str:
     return id
 
 # Snap location node to the nearest node
-def getNearestNodeId(coord: list, nodes: dict) -> str:
+def getNearestNodeId(coord: list, refs: dict) -> str:
     id = getNodeId(coord)
     lat = coord[1]
     lon = coord[0]
     nearest_dist = float("inf")
-    for node_id, c in nodes.items():
+    for node_id, c in refs.items():
         dist = haversine(lat, lon, c[0], c[1])
         if nearest_dist > dist:
             nearest_dist = dist
@@ -160,8 +160,7 @@ def getEdges():
         if geometry.get("type") == "LineString":
             coordinates = geometry.get("coordinates")
 
-            coord_len = (len(coordinates)-1)
-            for i in range(coord_len):
+            for i in range(len(coordinates)-1):
 
                 # Get adjacent node pairs
                 node = coordinates[i]
@@ -183,7 +182,7 @@ def getEdges():
                     nodes[edge.to_node] = [lat2, lon2]
 
                 # Calculate the distance between the adjacent nodes.
-                edge.distance = haversine(lat1, lon1, lat2, lon2)
+                edge.distance = haversine(lat1, lon1, lat2, lon2) * 1000
 
                 # Extract other basic attributes
                 edge.osm_id = properties.get("@id", "unknown")
@@ -225,7 +224,7 @@ def getLocations():
             location.lat = centroid[0]
             location.lon = centroid[1]
             node = [location.lon, location.lat]
-            location.node_id = getNearestNodeId(coord=node, nodes=nodes)
+            location.node_id = getNearestNodeId(coord=node, refs=nodes)
             location.osm_id = properties.get("@id", "unknown")
 
             # A location can have multipolygon property by of type Polygon,
