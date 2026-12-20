@@ -1,4 +1,4 @@
-import graphGeojson
+from backend import graphGeojson
 
 def main():
     graphGeojson.exportEdgesJson()
@@ -7,4 +7,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    

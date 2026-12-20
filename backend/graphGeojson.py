@@ -1,4 +1,4 @@
-from __init__ import features, OUT_FILE
+from backend import features, DATA_FILE, OUT_FILE
 from dataclasses import dataclass, asdict
 import os
 import json
@@ -23,7 +23,6 @@ class Edge:
 
 @dataclass
 class Location:
-    id: str = "unknown"
     name: str = "unknown"
     lat: float = 0.0
     lon: float = 0.0
@@ -31,6 +30,8 @@ class Location:
     osm_id: str = ""
     type: str = ""
 
+# Tracks for similar nodes
+nodes = {}
 
 # Calculate distance between two adjacent points
 def haversine(lat1, lon1, lat2, lon2):
@@ -121,7 +122,7 @@ def multiPolygonCentroid(polygons: list):
                 # Then sums those value up to cancel out overlapped areas to get the polygon area
                 signedArea += triArea
 
-            #Find the largest polygon:
+            # Find the largest polygon:
             if maxSignedArea < abs(signedArea):
                 maxPolygon = vertices
                 maxSignedArea = signedArea
@@ -129,7 +130,7 @@ def multiPolygonCentroid(polygons: list):
         return polygonCentroid(maxPolygon) 
 
 # Get node id from vertex
-def getNodeId(coord: list) -> dict:
+def getNodeId(coord: list) -> str:
 
     # Get latitude and longtitude
     lat, lon = coord[1], coord[0] 
@@ -138,6 +139,14 @@ def getNodeId(coord: list) -> dict:
     id = f"{lat:.6f},{lon:.6f}"  
     return id
 
+# Snap location node to the nearest node
+def getNearestNodeId(coord: list) -> str:
+    id = getNodeId(coord)
+
+    for key in nodes:
+        if id in key:
+            return id
+    return id
 def getEdges():
     edges = []
     for feat in features:
@@ -146,12 +155,12 @@ def getEdges():
         if geometry.get("type") == "LineString":
             coordinates = geometry.get("coordinates")
 
-            coord_len = len(coordinates)
+            coord_len = (len(coordinates)-1)
             for i in range(coord_len):
 
                 # Get adjacent node pairs
                 node = coordinates[i]
-                next_node = coordinates[(i+1)%coord_len]
+                next_node = coordinates[i+1]
 
                 edge = Edge()
                 # Get first node
@@ -161,6 +170,12 @@ def getEdges():
                 # Get the next node
                 edge.to_node = getNodeId(next_node)
                 lat2, lon2 = next_node[1], next_node[0]
+
+                # Keep track of all recorded nodes to snap locations to
+                if not nodes.get(edge.from_node):
+                    nodes[edge.from_node] = [lat1, lon1]
+                if not nodes.get(edge.to_node):
+                    nodes[edge.to_node] = [lat2, lon2]
 
                 # Calculate the distance between the adjacent nodes.
                 edge.distance = haversine(lat1, lon1, lat2, lon2)
@@ -194,14 +209,18 @@ def getLocations():
                 for coord in coordinates:
                     centroid = polygonCentroid(coord)
             elif geometry.get("type") == "MultiPolygon":
-                centroid = multiPolygonCentroid(coordinates)
+                # Centroid of multipolygon structure will be of its largest polygon.
+                centroid = multiPolygonCentroid(coordinates) 
+            elif geometry.get("type") == "Point":
+                centroid = [coordinates[1], coordinates[0]]
 
             # Initialize location object
             location = Location()
-            location.id = properties.get("@id", "unknown")
+            location.name = getLocationName(properties)
             location.lat = centroid[0]
             location.lon = centroid[1]
-            location.node_id = getNodeId(centroid)
+            node = [location.lon, location.lat]
+            location.node_id = getNearestNodeId(node)
             location.osm_id = properties.get("@id", "unknown")
 
             # A location can have multipolygon property by of type Polygon,
@@ -215,7 +234,8 @@ def getLocations():
 def exportEdgesJson(outPath=OUT_FILE):
     os.makedirs(outPath, exist_ok=True)
     edges = getEdges()
-    json_edges = [asdict(edge) for edge in edges]
+    json_edges = {"edges": []}
+    json_edges["edges"] = [asdict(edge) for edge in edges]
     filePath = os.path.join(outPath, "edges.json")
     with open(filePath, "w", encoding="utf-8") as f:
         json.dump(json_edges, f, ensure_ascii=False, indent=2)
@@ -223,7 +243,8 @@ def exportEdgesJson(outPath=OUT_FILE):
 def exportLocationsJson(outPath=OUT_FILE):
     os.makedirs(outPath, exist_ok=True)
     locations = getLocations()
-    json_locations = [asdict(location) for location in locations]
+    json_locations = {"locations": []}
+    json_locations["locations"] = [asdict(location) for location in locations]
     filePath = os.path.join(outPath, "locations.json")
     with open(filePath, "w", encoding="utf-8") as f:
         json.dump(json_locations, f, ensure_ascii=False, indent=2)
