@@ -125,7 +125,7 @@ def multiPolygonCentroid(polygons: list):
             # Find the largest polygon:
             if maxSignedArea < abs(signedArea):
                 maxPolygon = vertices
-                maxSignedArea = signedArea
+                maxSignedArea = abs(signedArea)
         
     return polygonCentroid(maxPolygon) 
 
@@ -198,7 +198,9 @@ def getEdges():
 def getLocationName(properties: dict) -> str:
     if properties.get("alt_name"):
         return properties.get("alt_name")
-    return properties.get("name")
+    elif properties.get("name"):
+        return properties.get("name")
+    return None
 
 def getLocations():
     locations = []
@@ -252,3 +254,9 @@ def exportLocationsJson(outPath=OUT_FILE):
     filePath = os.path.join(outPath, "locations.json")
     with open(filePath, "w", encoding="utf-8") as f:
         json.dump(json_locations, f, ensure_ascii=False, indent=2)
+
+def exportNodesJson(outPath=OUT_FILE):
+    os.makedirs(outPath, exist_ok=True)
+    filePath = os.path.join(outPath, "nodes.json")
+    with open(filePath, "w", encoding="utf-8") as f:
+        json.dump(nodes, f, ensure_ascii=False, indent=2)
