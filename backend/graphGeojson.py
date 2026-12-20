@@ -1,5 +1,6 @@
-from __init__ import features, DATA_FILE, OUT_FILE
-from dataclasses import dataclass
+from __init__ import features, OUT_FILE
+from dataclasses import dataclass, asdict
+import os
 import json
 import math
 
@@ -10,9 +11,9 @@ the functions reverse to use [lat, lon] format.
 
 @dataclass
 class Edge:
-    from_node: str
-    to_node: str
-    distance: float
+    from_node: str = "0.000000"
+    to_node: str = "0.000000"
+    distance: float = 0.0
     osm_id: str = ""
     covered: bool = False
     highway: str = ""
@@ -22,11 +23,11 @@ class Edge:
 
 @dataclass
 class Location:
-    id: str
-    name: str
-    lat: float
-    lon: float
-    node_id: str
+    id: str = "unknown"
+    name: str = "unknown"
+    lat: float = 0.0
+    lon: float = 0.0
+    node_id: str = "0.000000,0.000000"
     osm_id: str = ""
     type: str = ""
 
@@ -100,11 +101,10 @@ def polygonCentroid(vertices: list) -> list:
 # Get the centroid coordinates from the largest polygon
 def multiPolygonCentroid(polygons: list):
     maxSignedArea = -1.0
-    maxPoly = []
-    for poly in polygons:
-        if not poly:
-            continue
-        for vertices in poly:
+    maxPolygon = []
+    for polygon in polygons:
+        for poly in polygon:
+            vertices = poly
             # Find polygon area:
             n = len(vertices)
             signedArea = 0.0
@@ -123,14 +123,10 @@ def multiPolygonCentroid(polygons: list):
 
             #Find the largest polygon:
             if maxSignedArea < abs(signedArea):
-                maxPoly = vertices
+                maxPolygon = vertices
                 maxSignedArea = signedArea
-
-    # Return origin coordinates if find no poly
-    if not maxPoly:
-        return [0.0, 0.0]
-    
-    return polygonCentroid(maxPoly) 
+        
+        return polygonCentroid(maxPolygon) 
 
 # Get node id from vertex
 def getNodeId(coord: list) -> dict:
@@ -191,11 +187,12 @@ def getLocations():
         geometry = feat.get("geometry")
         properties = feat.get("properties")
         if not geometry.get("type") == "LineString":
-            coordinates = geometry.get("cooridnates")
+            coordinates = geometry.get("coordinates")
     
             # Calculate the centroid coordinates
             if geometry.get("type") == "Polygon":
-                centroid = polygonCentroid(coordinates)
+                for coord in coordinates:
+                    centroid = polygonCentroid(coord)
             elif geometry.get("type") == "MultiPolygon":
                 centroid = multiPolygonCentroid(coordinates)
 
@@ -214,3 +211,19 @@ def getLocations():
             # Organize the objects in a list:
             locations.append(location)
     return locations
+
+def exportEdgesJson(outPath=OUT_FILE):
+    os.makedirs(outPath, exist_ok=True)
+    edges = getEdges()
+    json_edges = [asdict(edge) for edge in edges]
+    filePath = os.path.join(outPath, "edges.json")
+    with open(filePath, "w", encoding="utf-8") as f:
+        json.dump(json_edges, f, ensure_ascii=False, indent=2)
+
+def exportLocationsJson(outPath=OUT_FILE):
+    os.makedirs(outPath, exist_ok=True)
+    locations = getLocations()
+    json_locations = [asdict(location) for location in locations]
+    filePath = os.path.join(outPath, "locations.json")
+    with open(filePath, "w", encoding="utf-8") as f:
+        json.dump(json_locations, f, ensure_ascii=False, indent=2)
