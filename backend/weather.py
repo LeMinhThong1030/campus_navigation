@@ -1,8 +1,8 @@
 from backend import OUT_FILE
 import os
 import json
-import time
 import urllib.request
+import urllib.parse
 
 locationData = os.path.join(OUT_FILE, "locations.json")
 with open(locationData, "r", encoding="utf-8") as f:
@@ -11,15 +11,30 @@ with open(locationData, "r", encoding="utf-8") as f:
 for location in locations:
     if location.get("name") == "Vietnamese German University":
         lat = location["lat"]
-        lon = location["long"]
+        lon = location["lon"]
 
 LATITUDE = lat
 LONGTITUDE = lon
-
-URL = (
-    f"https://api.open-meteo.com/v1/forecast?"
-    f"latitude={LATITUDE:.6f}&longitude={LONGTITUDE:.6f}"
-    f"current=is_day,rain,showers,weather_code&"
-    f"timezone=Asia%2FBangkok"
+params = urllib.parse.urlencode(
+    {
+        "latitude": f"{LATITUDE:.6f}",
+        "longitude": f"{LONGTITUDE:.6f}",
+        "current": "is_day,rain,showers,weather_code",
+        "timezone": "Asia/Bangkok"
+    }, safe=","
 )
+URL = f"https://api.open-meteo.com/v1/forecast?{params}"
 
+
+def exportWeatherJson():
+    with urllib.request.urlopen(URL, timeout=10) as response:
+
+        # Read bytes object and convert it into Python object
+        data = json.loads(response.read())
+
+    filePath = os.path.join(OUT_FILE, "weathers.json")
+    with open(filePath, mode="w", encoding="utf-8") as f:
+
+        # Write the weather data into a json file
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    
