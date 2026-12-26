@@ -16,16 +16,7 @@ def main():
     # graphGeojson.exportNodesJson()
     # weather.exportWeatherJson()
 
-    for location in locations:
-        if location.get("name") == "Entrance Side Gate 1":
-            start = location
-        if location.get("name") == "Lecture Hall":
-            end = location
-    graph = algorithm.getGraph(start)
-
-    for node, val in graph.items():
-        print(node, val)
-    
+    pass
 
 
 if __name__ == "__main__":

@@ -13,8 +13,6 @@ HIGHWAY_FACTORS = {
     "service": 1.4
 }
 
-
-
 def getWeight(edge: dict, is_raining: bool=False, rain_mm: float=0.0):
     weight = edge["distance"]
     weight *= SURFACE_FACTORS.get(edge["surface"], 1.0)
@@ -42,31 +40,34 @@ with open(nodesPath, mode="r", encoding="utf-8") as f:
     nodes = json.load(f)
 
 
-# def dijkstra(graph : dict=nodes, source={}):
-#     import heapq
+is_raining = True if current["weather_code"] >= 5 else False
+rain_mm = current["rain"]
+def getGraph(edges=edges, is_raining: bool=is_raining, rain_mm: float=rain_mm) -> dict[str,dict[str, float]] :
+    graph: dict[str, dict[str, float]] = {}
 
-#     distances = {node: float("inf") for node in graph}
+    for edge in edges:
+        u = edge["from_node"]
+        v = edge["to_node"]
+        weight = getWeight(edge, is_raining, rain_mm)
 
-#     for node in graph:
-#         if source.get("node_id") == node:
-#             distances[node] = 0
+        if not graph.get(u):
+            graph[u] = {}
+        if not graph.get(v):
+            graph[v] = {}
 
-#     queue = [(0, source["node_id"])]
 
-#     while queue:
-#         current_distance, current_node = heapq.heapop(queue)
+        if not graph[u].get(v) or weight < graph[u][v]:
+            graph[u][v] = weight
+        if not graph[v].get(u) or weight < graph[v][u]:
+            graph[v][u] = weight
 
-#         if current_distance > distances[current_node]:
-#             continue
+    return graph
 
-#         for id in graph[weight]:
-#             distance = current_distance + weight
-
-def dijkstra(graph=edges, source={}):
+def dijkstra(graph, source):
     import heapq
 
     distances = {node: float("inf") for node in graph}
-    distances[source] = 0
+    distances.setdefault(source, 0)
 
     queue = [(0, source)]
 
