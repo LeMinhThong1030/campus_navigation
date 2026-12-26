@@ -32,9 +32,11 @@ def exportWeatherJson():
         # Read bytes object and convert it into Python object
         data = json.loads(response.read())
 
+    json_data = {}
+    json_data["weathers"] = data
     filePath = os.path.join(OUT_FILE, "weathers.json")
     with open(filePath, mode="w", encoding="utf-8") as f:
 
         # Write the weather data into a json file
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(json_data, f, ensure_ascii=False, indent=2)
     

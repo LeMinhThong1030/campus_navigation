@@ -36,7 +36,7 @@ nodes = {}
 # Calculate distance between two adjacent points
 def haversine(lat1, lon1, lat2, lon2):
 
-    # Distance betweet latitudes and longtitudes
+    # Distance between latitudes and longitudes
     # Converting the distances to radian
     dLat = (lat2 - lat1) * math.pi / 180.0
     dLon = (lon2 - lon1) * math.pi /180.0
@@ -132,9 +132,9 @@ def multiPolygonCentroid(polygons: list):
 # Get node id from vertex
 def getNodeId(coord: list) -> str:
 
-    # Get latitude and longtitude
+    # Get latitude and longitude
     lat, lon = coord[1], coord[0] 
-    # Make node id by the format "latitude,longtitude"
+    # Make node id by the format "latitude,longitude"
     # rounded to 6-decimal precisions to dectect intersection merging.
     id = f"{lat:.6f},{lon:.6f}"  
     return id
