@@ -19,9 +19,9 @@ This is a first-year student project for the course Exploring Computer Science, 
 
 ### Should have
 
-- [ ] Covered-walkway routing on rainy days, using the covered paths tagged in OpenStreetMap (*Person A*)
-- [ ] Live weather check (Open-Meteo) that switches to covered routing automatically (*Person A*)
-- [ ] Show the user's current GPS position on the map (*Person B*)
+- [ ] Covered-walkway routing on rainy days, using the covered paths tagged in OpenStreetMap 
+- [ ] Live weather check (Open-Meteo) that switches to covered routing automatically 
+- [ ] Show the user's current GPS position on the map
 
 ### Not planned
 
