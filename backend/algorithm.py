@@ -63,6 +63,12 @@ def getGraph(edges=edges, is_raining: bool=is_raining, rain_mm: float=rain_mm) -
 
     return graph
 
+filePath = os.path.join(OUT_FILE, "graph.json")
+def exportGraphJson(outPath=filePath):
+    graph = getGraph()
+    with open(filePath, mode="w", encoding="utf-8") as f:
+        json.dump(graph, f, ensure_ascii=False, indent=2)
+
 def dijkstra(graph, source):
     import heapq
 

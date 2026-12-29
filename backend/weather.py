@@ -28,7 +28,6 @@ URL = f"https://api.open-meteo.com/v1/forecast?{params}"
 
 def exportWeatherJson():
     with urllib.request.urlopen(URL, timeout=10) as response:
-
         # Read bytes object and convert it into Python object
         data = json.loads(response.read())
 

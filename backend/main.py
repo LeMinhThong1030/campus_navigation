@@ -14,9 +14,8 @@ def main():
     # graphGeojson.exportEdgesJson()
     # graphGeojson.exportLocationsJson()
     # graphGeojson.exportNodesJson()
-    # weather.exportWeatherJson()
+    weather.exportWeatherJson()
 
-    pass
 
 
 if __name__ == "__main__":
