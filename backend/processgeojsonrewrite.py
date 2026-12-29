@@ -2,49 +2,48 @@
 # EXPECTED OUTPUT: graph of the campus involcing edges and nodes, with weights
 
 import json
-import geojson
 import math
-from math import radians, cos, sin, asin, sqrt
-import requests
+from math import asin, cos, radians, sin, sqrt
+
+import geojson
+import geopandas as gpd
 import haversine as hs
+import matplotlib as plt
+import momepy
 import networkx as nwx
+import osmnx as ox
+import requests
 
-url = f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}&current_weather=true"
-response = requests.get(url)
-data = response.json()
+# LAT = 52.52
+# LON = 13.40
+# url = f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}&current_weather=true"
+# # response = requests.get(url)
+# # data = response.json()
 
+# # Load geojson data
+# with open("data/data.geojson", "r") as f:
+#     data = json.load(f)
 
-def haversine(lon1, lat1, lon2, lat2):
-    """
-    Calculate the great circle distance in kilometers between two points
-    on the earth (specified in decimal degrees)
-    """
-    # convert decimal degrees to radians
-    lon1, lat1, lon2, lat2 = map(radians, [lon1, lat1, lon2, lat2])
+# node = {}
+# edge = []
+# node_id_counter = 1
 
-    # haversine formula
-    dlon = lon2 - lon1
-    dlat = lat2 - lat1
-    a = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
-    c = 2 * asin(sqrt(a))
-    r = 6371000  # Radius of earth in meters. Use 3956 for miles. Determines return value units.
-    return c * r
+# buildings = gpd.read_file(momepy.datasets.get_path("bubenec"), layer = "buildings")
+# ax = buildings.plot(figsize=(8,8))
+# ax.set_axis_off()
 
+G = ox.graph_from_place("Vietnamese-German University", network_type="walk")
+nodes, edges = ox.graph_to_gdfs(G)
+ox.plot_graph(
+    G,
+    node_size=10,
+    edge_linewidth=1,
+    bgcolor="white",
+    node_color="red",
+    edge_color="gray",
+)
 
-# Load geojson data
-with open("data/dat.geojson", "r") as f:
-    data = json.load(f)
-
-node = {}
-edge = []
-node_id_counter = 1
-
-campus_data = {
-    'nodes': list[](nodes.values()),
-    'edges': edges
-}
-
-with open('campus_end_graph.json', 'w') as f:
-    json.dump(campus_data, f, indent=2)
+# with open('campus_end_graph.json', 'w') as f:
+#     json.dump(campus_data, f, indent=2)
 
 print("Complete data extraction and conversion process.")
