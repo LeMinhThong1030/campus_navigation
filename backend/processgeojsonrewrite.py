@@ -16,6 +16,32 @@ import osmnx as ox
 import requests
 from networkx.classes.multidigraph import MultiDiGraph
 
+# (element type, OSM id): detour factor
+WALKABLE = {
+    ("relation", 15055960): 1.3,   # Academic Cluster 1
+    ("relation", 15055963): 1.3,   # Academic Cluster 2
+    ("relation", 15055964): 1.3,   # Academic Cluster 3
+    ("relation", 15055961): 1.3,   # Academic Cluster 4
+    ("relation", 15055962): 1.3,   # Academic Cluster 5
+    ("relation", 16122624): 1.3,   # Lecture Hall
+
+    ("way", 1281066552): 1.3,      # Library
+    ("way", 1125375394): 1.2,      # Cafeteria (open plan)
+    ("way", 1313950350): 1.0,      # triangle roof, unnamed (548 m²)
+    # ("way", 1313950351): 1.0,      # bus stop, unnamed (96 m²)
+    ("relation", 15055965): 1.3,   # Dorm 1 (open 24/7)
+    ("relation", 15055966): 1.3,   # Dorm 2 (open 24/7)
+    ("way", 1281066551): 1.5,    # Ceremony Hall
+
+    # Check on site whether these are open during the day:
+    # ("way", 1191706081): 1.3,    # Sports Hall
+    # ("way", 1125375388): 1.3,    # Exhibition Hall
+}
+
+DOORS = {
+    ("relation", 15055959): [12093474301],   # Admin: bridge entrance (floor 1) only
+}
+
 # LAT = 52.52
 # LON = 13.40
 # url = f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}&current_weather=true"
@@ -26,13 +52,6 @@ from networkx.classes.multidigraph import MultiDiGraph
 # with open("data/data.geojson", "r") as f:
 #     data = json.load(f)
 
-# node = {}
-# edge = []
-# node_id_counter = 1
-
-# buildings = gpd.read_file(momepy.datasets.get_path("bubenec"), layer = "buildings")
-# ax = buildings.plot(figsize=(8,8))
-# ax.set_axis_off()
 
 ox.settings.useful_tags_way = ox.settings.useful_tags_way + ["covered"]
 G = ox.graph_from_place(
@@ -47,6 +66,8 @@ buildings = ox.features_from_place(
 building= buildings[
     buildings.geometry.geom_type.isin(["Polygon", "Multipolygon"])
 ].copy()
+hubs = buildings.loc[list(WALKABLE)] # can walk through buildings
+
 #match buildings to graph nodes
 points=buildings.geometry.representative_point()
 buildings["nearest_node"] = ox.distance.nearest_nodes(
