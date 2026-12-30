@@ -148,25 +148,36 @@ def getNodeId(coord: list) -> str:
 def CentroidToEdges(coord: list):
     lat, lon = coord[0], coord[1]
     centroid_id = getNodeId([lon, lat])
-    nodes[centroid_id] = [lat, lon]  # add centroid so coordinates lookup works
-    nearest_node = nodes[getNearestNodeId([lon, lat])]
-    max_dist_m = haversine(lat, lon, nearest_node[0], nearest_node[1])
+    # nodes[centroid_id] = [lat, lon]  # add centroid so coordinates lookup works
+    # nearest_node = nodes[getNearestNodeId([lon, lat])]
+    # max_dist_m = haversine(lat, lon, nearest_node[0], nearest_node[1]) * 1000 * 1.2
+   
+    # 1. Find the closest REAL walkway node BEFORE adding the centroid
+    nearest_id = getNearestNodeId([lon, lat], refs=nodes)
+    nearest_coord = nodes[nearest_id]
+
+    # Calculate max_dist based on closest node scaled by 50%
+    max_dist = haversine(lat, lon, nearest_coord[0], nearest_coord[1]) * 1000 * 1.5
+
+    nodes[centroid_id] = [lat, lon]
+
     extra_edges = []
     for node_id, node_coord in list(nodes.items()):
         if node_id == centroid_id:
             continue
-        dist_m = haversine(lat, lon, node_coord[0], node_coord[1]) * 1000
-        if dist_m <= max_dist_m:
+        dist = haversine(lat, lon, node_coord[0], node_coord[1]) * 1000
+        if dist <= max_dist:
             extra_edge = Edge()
             extra_edge.from_node = centroid_id
             extra_edge.to_node = node_id
-            extra_edge.distance = dist_m
+            extra_edge.distance = dist
             extra_edge.osm_id = "custom"
             extra_edge.covered = True
             extra_edge.highway = "footway"
             extra_edge.surface = "paved"
             extra_edge.width = "3"
             extra_edges.append(extra_edge)
+    
 
     return extra_edges
 
