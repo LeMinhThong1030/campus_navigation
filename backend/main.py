@@ -41,11 +41,11 @@ def get_route(start:str, end:str, is_raining:bool=False, rain_mm:float=0.0):
 
 
 def main():
-    # graphGeojson.exportEdgesJson()
-    # graphGeojson.exportLocationsJson()
-    # graphGeojson.exportNodesJson()
-    # algorithm.exportGraphJson()
-    pass
+    graphGeojson.exportEdgesJson()
+    graphGeojson.exportLocationsJson()
+    graphGeojson.exportNodesJson()
+    algorithm.exportGraphJson()
+    
 
 
 if __name__ == "__main__":

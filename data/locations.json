@@ -12,7 +12,7 @@
       "name": "Academic Cluster 1",
       "lat": 11.108659764548639,
       "lon": 106.61528548875748,
-      "node_id": "11.108750,106.615404",
+      "node_id": "11.108660,106.615285",
       "osm_id": "relation/15055960",
       "type": "multipolygon"
     },
@@ -20,7 +20,7 @@
       "name": "Academic Cluster 4",
       "lat": 11.108874293564076,
       "lon": 106.61591383366478,
-      "node_id": "11.109211,106.615890",
+      "node_id": "11.108874,106.615914",
       "osm_id": "relation/15055961",
       "type": "multipolygon"
     },
@@ -28,7 +28,7 @@
       "name": "Academic Cluster 5",
       "lat": 11.10816612143677,
       "lon": 106.61625713571935,
-      "node_id": "11.108155,106.615898",
+      "node_id": "11.108166,106.616257",
       "osm_id": "relation/15055962",
       "type": "multipolygon"
     },
@@ -36,7 +36,7 @@
       "name": "Academic Cluster 2",
       "lat": 11.108144938465472,
       "lon": 106.61535054076495,
-      "node_id": "11.108354,106.615476",
+      "node_id": "11.108145,106.615351",
       "osm_id": "relation/15055963",
       "type": "multipolygon"
     },
@@ -44,7 +44,7 @@
       "name": "Academic Cluster 3",
       "lat": 11.107774683040539,
       "lon": 106.61581951952891,
-      "node_id": "11.107843,106.615753",
+      "node_id": "11.107775,106.615820",
       "osm_id": "relation/15055964",
       "type": "multipolygon"
     },

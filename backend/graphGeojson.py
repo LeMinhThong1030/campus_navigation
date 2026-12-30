@@ -33,6 +33,8 @@ class Location:
 # Tracks for similar nodes
 nodes = {}
 
+inside_path = ["Academic Cluster 1", "Academic Cluster 2", "Academic Cluster 3", "Academic Cluster 4", "Academic Cluster 5"]
+
 # Calculate distance between two adjacent points
 def haversine(lat1, lon1, lat2, lon2):
 
@@ -152,6 +154,13 @@ def getNearestNodeId(coord: list, refs: dict) -> str:
             id = node_id
     return id
 
+# Connect centroid of buildings to path (for building that has go through path)
+def CentroidToEdges(coord: list, refs=nodes):
+    id = getNodeId(coord)
+    lat = coord[1]
+    lon = coord[0]
+    pass
+
 def getEdges():
     edges = []
     for feat in features:
@@ -229,19 +238,28 @@ def getLocations():
                 continue
             location = Location()
             location.name = getLocationName(properties)
-            location.lat = centroid[0]
-            location.lon = centroid[1]
-            node = [location.lon, location.lat]
-            location.node_id = getNearestNodeId(coord=node, refs=nodes)
-            location.osm_id = properties.get("@id", "unknown")
-
+           
             # A location can have multipolygon property by of type Polygon,
             # indicating they are a subset of a larger structure
             if properties.get("type"):
                 location.type = properties["type"]
             else:
                 location.type = geometry["type"]
+            location.osm_id = properties.get("@id", "unknown")
 
+            location.lat = centroid[0]
+            location.lon = centroid[1]
+            inner_path = False
+            for inPath in inside_path:
+                if inPath == location.name:
+                    location.node_id = getNodeId(coord=[location.lon, location.lat])
+                    inner_path = True
+
+            # Connect centroid to the nearest node if no inner path are listed.
+            if not inner_path:
+                location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=nodes)
+
+            
             # Organize the objects in a list:
             locations.append(location)
     return locations
