@@ -12,7 +12,7 @@ with open(os.path.join(OUT_FILE, "locations.json"), mode="r", encoding="utf-8") 
     locations = json.load(f).get("locations", [])
 
 with open(os.path.join(OUT_FILE, "nodes.json"), mode="r", encoding="utf-8") as f:
-    nodes = json.load(f).get("edges", [])
+    nodes = json.load(f)
 
 @app.get("/")
 def serve_gui():
@@ -25,7 +25,7 @@ def get_locations():
 @app.get("/route")
 def get_route(start:str, end:str, is_raining:bool=False, rain_mm:float=0.0):
     graph = algorithm.getGraph(is_raining=is_raining, rain_mm=rain_mm)
-    if start not in graph and end not in graph:
+    if start not in graph or end not in graph:
         raise HTTPException(status_code=404, detail="Not found locations.")
 
     node_ids, total_weight = algorithm.dijkstra(graph, start, end)

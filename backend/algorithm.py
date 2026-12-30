@@ -104,5 +104,9 @@ def dijkstra(graph, start:str, end:str):
 
     # Reverse the order from end -> source, to source -> end
     path.reverse()
+
+    #Check if found no path (path is empty) or start == end
+    if not path or path[0] != start:
+        return [], 0
     return path, distances[end] # [{}, float]
 
