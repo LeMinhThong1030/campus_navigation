@@ -66,20 +66,25 @@ def getGraph(edges=edges, is_raining: bool=is_raining, rain_mm: float=rain_mm) -
 filePath = os.path.join(OUT_FILE, "graph.json")
 def exportGraphJson(outPath=filePath):
     graph = getGraph()
-    with open(filePath, mode="w", encoding="utf-8") as f:
+    with open(outPath, mode="w", encoding="utf-8") as f:
         json.dump(graph, f, ensure_ascii=False, indent=2)
 
-def dijkstra(graph, source):
+def dijkstra(graph, start:str, end:str):
     import heapq
 
     distances = {node: float("inf") for node in graph}
-    distances.setdefault(source, 0)
+    distances[start] = 0.0
 
-    queue = [(0, source)]
+    # Track passed nodes by their previous nodes (neighbor)
+    previous = {node: None for node in graph}
+
+    queue = [(0, start)]
 
     while queue:
         current_distance, current_node = heapq.heappop(queue)
 
+        if current_node == end:
+            break
         if current_distance > distances[current_node]:
             continue
 
@@ -87,7 +92,17 @@ def dijkstra(graph, source):
             distance = current_distance + weight
             if distance < distances[neighbor]:
                 distances[neighbor] = distance
+                previous[neighbor] = current_node
                 heapq.heappush(queue, (distance, neighbor))
-    
-    return distances
+
+    path = []
+    node = end
+    while node is not None:
+        # Add node id to path if it has a parent node (neighbors)
+        path.append(node)
+        node = previous[node]
+
+    # Reverse the order from end -> source, to source -> end
+    path.reverse()
+    return path, distances[end] # [{}, float]
 

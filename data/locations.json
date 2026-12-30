@@ -1,14 +1,6 @@
 {
   "locations": [
     {
-      "name": "Vietnamese German University",
-      "lat": 11.106544953152653,
-      "lon": 106.61466633009158,
-      "node_id": "11.107198,106.614751",
-      "osm_id": "relation/15055958",
-      "type": "multipolygon"
-    },
-    {
       "name": "Admin Building + Parking Lot",
       "lat": 11.109909701283378,
       "lon": 106.61510498250915,
@@ -60,7 +52,7 @@
       "name": "Dorm 1",
       "lat": 11.107631948388327,
       "lon": 106.61256026945703,
-      "node_id": "11.107291,106.612422",
+      "node_id": "11.107775,106.612795",
       "osm_id": "relation/15055965",
       "type": "multipolygon"
     },
@@ -68,7 +60,7 @@
       "name": "Dorm 2",
       "lat": 11.106439253819186,
       "lon": 106.61298435091905,
-      "node_id": "11.106612,106.612680",
+      "node_id": "11.106333,106.613318",
       "osm_id": "relation/15055966",
       "type": "multipolygon"
     },
@@ -137,19 +129,19 @@
       "type": "Polygon"
     },
     {
-      "name": "Water Pond",
-      "lat": 11.108249047683616,
-      "lon": 106.61647468606573,
-      "node_id": "11.107907,106.616518",
-      "osm_id": "way/1411095067",
+      "name": "Solar Pannel Field",
+      "lat": 11.10504088119616,
+      "lon": 106.61646339677175,
+      "node_id": "11.105797,106.615893",
+      "osm_id": "way/1316619213",
       "type": "Polygon"
     },
     {
-      "name": "Academic Cluster",
-      "lat": 11.108330341374508,
-      "lon": 106.6156798172403,
-      "node_id": "11.108273,106.615579",
-      "osm_id": "way/1528120900",
+      "name": "Academic Village",
+      "lat": 11.109166581773751,
+      "lon": 106.61753152566364,
+      "node_id": "11.109394,106.617656",
+      "osm_id": "way/1590596713",
       "type": "Polygon"
     },
     {
@@ -159,38 +151,6 @@
       "node_id": "11.105958,106.614322",
       "osm_id": "way/1590596715",
       "type": "Polygon"
-    },
-    {
-      "name": "Entrance Side Gate 1",
-      "lat": 11.1078208,
-      "lon": 106.6110077,
-      "node_id": "11.107821,106.611008",
-      "osm_id": "node/12093474312",
-      "type": "Point"
-    },
-    {
-      "name": "Entrance Side Gate 2",
-      "lat": 11.1074713,
-      "lon": 106.6111389,
-      "node_id": "11.107471,106.611139",
-      "osm_id": "node/12093474313",
-      "type": "Point"
-    },
-    {
-      "name": "Entrance Side Gate 3",
-      "lat": 11.1055621,
-      "lon": 106.6118509,
-      "node_id": "11.105562,106.611851",
-      "osm_id": "node/12093474314",
-      "type": "Point"
-    },
-    {
-      "name": "ATM",
-      "lat": 11.1090033,
-      "lon": 106.6131325,
-      "node_id": "11.109029,106.613257",
-      "osm_id": "node/12161707348",
-      "type": "Point"
     }
   ]
 }
