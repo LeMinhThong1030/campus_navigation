@@ -1,8 +1,11 @@
-from backend import features, DATA_FILE, OUT_FILE
+from backend.header import DATA_FILE, OUT_FILE
 from dataclasses import dataclass, asdict
 import os
 import json
 import math
+
+with open(file=DATA_FILE, mode="r", encoding="utf-8") as f:
+    features = json.load(f).get("features", [])
 
 """
 data.geojson list coordinates in [lon, lat] format,
@@ -33,7 +36,7 @@ class Location:
 # Tracks for similar nodes
 nodes = {}
 
-inside_path = ["Academic Cluster 1", "Academic Cluster 2", "Academic Cluster 3", "Academic Cluster 4", "Academic Cluster 5"]
+go_through_buildings = ["Academic Cluster 1", "Academic Cluster 2", "Academic Cluster 3", "Academic Cluster 4", "Academic Cluster 5"]
 
 # Calculate distance between two adjacent points
 def haversine(lat1, lon1, lat2, lon2):
@@ -141,6 +144,29 @@ def getNodeId(coord: list) -> str:
     id = f"{lat:.6f},{lon:.6f}"  
     return id
 
+# Connected centroid of assigned buildings to its nearest node, and update edges data
+def CentroidToEdges(coord: list):
+    lat = coord[0]
+    lon = coord[1]
+    max_dist = 50.0
+
+    extra_edges = []
+    for id in nodes:
+        dist = haversine(lat, lon, nodes[id][0], nodes[id][1])
+        if dist < max_dist:
+            extra_edge = Edge()
+            extra_edge.from_node = getNodeId([lon, lat])
+            extra_edge.to_node = id
+            extra_edge.distance = dist
+            extra_edge.osm_id = "custom"
+            extra_edge.covered = True
+            extra_edge.highway = "footway"
+            extra_edge.surface = "paved"
+            extra_edge.width = 3
+            extra_edges.append(extra_edge)
+
+    return extra_edges
+
 # Snap location node to the nearest node
 def getNearestNodeId(coord: list, refs: dict) -> str:
     id = getNodeId(coord)
@@ -154,21 +180,24 @@ def getNearestNodeId(coord: list, refs: dict) -> str:
             id = node_id
     return id
 
-# Connect centroid of buildings to path (for building that has go through path)
-def CentroidToEdges(coord: list, refs=nodes):
-    id = getNodeId(coord)
-    lat = coord[1]
-    lon = coord[0]
-    pass
+def getLocationName(properties: dict) -> str:
+    if properties.get("alt_name"):
+        return properties["alt_name"]
+    elif properties.get("name"):
+        return properties["name"]
+    else:
+        return None
 
-def getEdges():
+def getData():
     edges = []
+    locations = []
     for feat in features:
         geometry = feat.get("geometry")
         properties = feat.get("properties")
-        if geometry.get("type") == "LineString":
-            coordinates = geometry.get("coordinates")
+        coordinates = geometry.get("coordinates")
 
+        # Extract edges
+        if geometry.get("type") == "LineString":
             for i in range(len(coordinates)-1):
 
                 # Get adjacent node pairs
@@ -205,24 +234,7 @@ def getEdges():
 
                 # Order the objects in a list
                 edges.append(edge)
-    return edges
-
-def getLocationName(properties: dict) -> str:
-    if properties.get("alt_name"):
-        return properties["alt_name"]
-    elif properties.get("name"):
-        return properties["name"]
-    else:
-        return None
-
-def getLocations():
-    locations = []
-    for feat in features:
-        geometry = feat.get("geometry")
-        properties = feat.get("properties")
-        if not geometry.get("type") == "LineString":
-            coordinates = geometry.get("coordinates")
-    
+        else:
             # Calculate the centroid coordinates
             if geometry.get("type") == "Polygon":
                 for coord in coordinates:
@@ -238,7 +250,7 @@ def getLocations():
                 continue
             location = Location()
             location.name = getLocationName(properties)
-           
+            
             # A location can have multipolygon property by of type Polygon,
             # indicating they are a subset of a larger structure
             if properties.get("type"):
@@ -249,24 +261,24 @@ def getLocations():
 
             location.lat = centroid[0]
             location.lon = centroid[1]
-            inner_path = False
-            for inPath in inside_path:
-                if inPath == location.name:
-                    location.node_id = getNodeId(coord=[location.lon, location.lat])
-                    inner_path = True
+            inside_path = False
+            if location.name in go_through_buildings:
+                location.node_id = getNodeId(coord=[location.lon, location.lat])
+                edges += CentroidToEdges(centroid)
+                inside_path = True
 
             # Connect centroid to the nearest node if no inner path are listed.
-            if not inner_path:
+            if not inside_path:
                 location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=nodes)
 
             
             # Organize the objects in a list:
             locations.append(location)
-    return locations
+    return edges, locations
 
+edges, locations = getData()
 def exportEdgesJson(outPath=OUT_FILE):
     os.makedirs(outPath, exist_ok=True)
-    edges = getEdges()
     json_edges = {"edges": []}
     json_edges["edges"] = [asdict(edge) for edge in edges]
     filePath = os.path.join(outPath, "edges.json")
@@ -275,7 +287,6 @@ def exportEdgesJson(outPath=OUT_FILE):
 
 def exportLocationsJson(outPath=OUT_FILE):
     os.makedirs(outPath, exist_ok=True)
-    locations = getLocations()
     json_locations = {"locations": []}
     json_locations["locations"] = [asdict(location) for location in locations]
     filePath = os.path.join(outPath, "locations.json")

@@ -2,8 +2,8 @@ import json
 import os
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from backend import algorithm, OUT_FILE
-from backend import graphGeojson
+from backend import algorithm
+from backend.header import OUT_FILE
 
 
 app = FastAPI(title="Campus Navigation API")
@@ -41,10 +41,7 @@ def get_route(start:str, end:str, is_raining:bool=False, rain_mm:float=0.0):
 
 
 def main():
-    graphGeojson.exportEdgesJson()
-    graphGeojson.exportLocationsJson()
-    graphGeojson.exportNodesJson()
-    algorithm.exportGraphJson()
+    pass
     
 
 

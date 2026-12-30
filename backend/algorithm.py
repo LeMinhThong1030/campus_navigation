@@ -1,6 +1,11 @@
-from backend import OUT_FILE
+from backend import graphGeojson
+from backend.header import OUT_FILE
 import os
 import json
+
+graphGeojson.exportEdgesJson()
+graphGeojson.exportLocationsJson()
+graphGeojson.exportNodesJson()
 
 SURFACE_FACTORS = {
     "concrete": 1.4,
