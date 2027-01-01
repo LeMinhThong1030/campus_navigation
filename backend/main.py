@@ -28,5 +28,6 @@ def get_route(start:str, end:str, is_raining:bool=False, rain_mm:float=0.0):
     return {
         "total_weight" : total_weight,
         "path" : node_ids,
-        "coordinates" : coord
+        "coordinates" : coord,
+        "node_count" : len(node_ids)
     }

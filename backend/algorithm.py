@@ -12,13 +12,17 @@ SURFACE_FACTORS = {
 HIGHWAY_FACTORS = {
     "footway": 1.0,
     "path": 1.2,
-    "service": 1.4
+    "service": 1.4,
+    "custom": 1.0
 }
 
 def getWeight(edge: dict, is_raining: bool=False, rain_mm: float=0.0):
     weight = edge["distance"]
     weight *= SURFACE_FACTORS.get(edge["surface"], 1.0)
     weight *= HIGHWAY_FACTORS.get(edge["highway"], 1.0)
+
+    if edge["osm_id"] == "custom":
+        weight *= 5.0 # Custom edges are less preferred
 
     # Check for uncovered walkways during rain
     if is_raining and not edge["covered"]:

@@ -35,8 +35,6 @@ class Location:
 
 # Tracks for similar nodes
 nodes = {}
-entry_nodes = {}
-
 restricted_buildings = ["Central Plant", "Solar Pannel Field", "Sports Hall"]
 
 # Calculate distance between two adjacent points
@@ -146,13 +144,13 @@ def getNodeId(coord: list) -> str:
     return id
 
 # Connected centroid of assigned buildings to its nearest node, and update edges data
-def CentroidToEdges(coord: list, refs: dict=entry_nodes):
+def CentroidToEdges(coord: list, refs: dict):
     lat, lon = coord[0], coord[1]
     centroid_id = getNodeId([lon, lat])
     nodes[centroid_id] = [lat, lon]
 
     extra_edges = []
-    for node, coord in entry_nodes.items():
+    for node, coord in refs.items():
         dist = haversine(lat, lon, coord[0], coord[1]) * 1000
         extra_edge = Edge()
         extra_edge.from_node = centroid_id
@@ -266,8 +264,9 @@ def getData():
             location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=nodes)
         # Connect centroid to the nearest node if no inner path are listed.
         else:
+            entry_nodes = {}
             outer_ring = getOuterRing(coordinates)
-            max_dist = 0.5 # meters
+            max_dist = 10 # meters
             for node, coord in nodes.items():
                 for ring in outer_ring:
                     dist = haversine(coord[0], coord[1], ring[1], ring[0]) * 1000
@@ -275,7 +274,7 @@ def getData():
                         entry_nodes[node] = coord
             
             location.node_id = getNodeId(coord=[location.lon, location.lat])
-            edges += CentroidToEdges(centroid)
+            edges += CentroidToEdges(centroid, refs=entry_nodes)
         
         # Organize the objects in a list:
         locations.append(location)
@@ -285,9 +284,9 @@ def getData():
         
 def getOuterRing(polygons: list) -> list:
     outer_ring = []
-    for poly in polygons:
-        for ring in poly:
-            outer_ring.append(ring)
+    poly = polygons[0]
+    for ring in poly:
+        outer_ring.append(ring)
 
     return outer_ring 
 
