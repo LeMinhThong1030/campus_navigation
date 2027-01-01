@@ -70,7 +70,7 @@
       if (routeLayer) map.removeLayer(routeLayer);
       routeLayer = L.polyline(data.coordinates, { color: isRaining ? "#1d4ed8" : "#16a34a", weight: 5 }).addTo(map);
       map.fitBounds(routeLayer.getBounds(), { padding: [40, 40] });
-      status.textContent = `Weight: ${data.total_weight}, nodes: ${data.node_count}`;
+      status.textContent = `Distance: ${data.distance}, nodes: ${data.node_count}, ETA: ${data.eta} min`;
     }
 
     loadLocations();
