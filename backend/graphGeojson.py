@@ -262,21 +262,23 @@ def getData():
 
         if location.name in restricted_buildings:
             location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=nodes)
-        # Connect centroid to the nearest node if no inner path are listed.
+    
         else:
             entry_nodes = {}
             wall_segments = getLineSegments(coordinates)
+            max_dist = 1.0 # meters
 
-            max_dist = 5.0 # meters
+           
             for node_id, coord in nodes.items():
                 dist = perpendicularDistance(
                     point1=wall_segments[0][0], 
                     point2=wall_segments[0][1], 
                     origin=[location.lon, location.lat])
 
+                
                 if dist <= max_dist:
                     entry_nodes[node_id] = coord
-            
+                
             location.node_id = getNodeId(coord=[location.lon, location.lat])
             edges += CentroidToEdges(centroid, refs=entry_nodes)
         
