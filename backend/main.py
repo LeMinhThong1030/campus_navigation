@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from backend import routing, users
+from backend import db, routing, users
+
+db.init_db()
 
 app = FastAPI(title="VGU Campus Navigation")
 

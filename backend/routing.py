@@ -4,3 +4,7 @@ def dijsktra(start, end):
 
 def Astar(star, end):
     pass
+
+from fastapi import APIRouter
+
+router = APIRouter()
