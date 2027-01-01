@@ -270,7 +270,7 @@ def getData():
         else:
             entry_nodes = {}
             wall_segments = getLineSegments(coordinates)
-            max_dist = 10.0 # meters
+            max_dist = 20.0 # meters
             for node_id, coord in walkway_nodes.items():
                 for start, end in wall_segments:
                     dist = perpendicularDistance(
@@ -322,8 +322,10 @@ def perpendicularDistance(
     if base_length_squared == 0:
         return math.hypot(x0 - x1, y0 - y1)
 
+    # Normalized scalar projection -> interpolation parameter t
     t = (dx * (x0 - x1) + dy * (y0 - y1)) / base_length_squared
 
+    # Clamp projection
     if t < 0:
         return math.hypot(x0 - x1, y0 - y1)
     elif t > 1:
