@@ -262,10 +262,15 @@ def getData():
 
         if location.name in restricted_buildings:
             location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=walkway_nodes)
+        elif location.name == "Exhibition Hall":
+            admin_id = "11.109910,106.615105"
+            location.node_id = getNodeId([location.lon, location.lat])
+            if admin_id in nodes:
+                edges += CentroidToEdges(centroid, refs={admin_id: nodes[admin_id]})
         else:
             entry_nodes = {}
             wall_segments = getLineSegments(coordinates)
-            max_dist = 23.0 # meters
+            max_dist = 10.0 # meters
             for node_id, coord in walkway_nodes.items():
                 dist = perpendicularDistance(
                     point1=wall_segments[0][0], 
@@ -297,40 +302,34 @@ def getLineSegments(polygons: list) -> list:
     return segments
 
 def perpendicularDistance(
-        point1: list[float, float], 
-        point2: list[float, float], 
-        origin: list[float, float]) -> float:
-
+    point1: list[float],
+    point2: list[float],
+    origin: list[float],
+) -> float:
     # Approximate conversion factor from degrees to meters
-    meters_per_lat = 111320.0  
-
+    meters_per_lat = 111320.0
     # Adjust for latitude
-    meters_per_lon = 111320.0 * math.cos(math.radians(origin[0]))  
-    
+    meters_per_lon = 111320.0 * math.cos(math.radians(origin[1])) 
+
     # lon, lat: converted to meters for distance calculation
     x1, y1 = point1[0] * meters_per_lon, point1[1] * meters_per_lat
     x2, y2 = point2[0] * meters_per_lon, point2[1] * meters_per_lat
     x0, y0 = origin[0] * meters_per_lon, origin[1] * meters_per_lat
 
+    dx, dy = x2 - x1, y2 - y1
+    base_length_squared = dx * dx + dy * dy
+    if base_length_squared == 0:
+        return math.hypot(x0 - x1, y0 - y1)
 
-    # The dot product between wall segments and point1 to origin, divided by the wall segments length
-    # to measure how far the origin from the wall
-    t = ((x2 - x1) * (x0 - x1) + (y2 - y1) * (y0 - y1)) / (((x2 - x1)  + (y2 - y1)) ** 2)
+    t = (dx * (x0 - x1) + dy * (y0 - y1)) / base_length_squared
 
     if t < 0:
-        return math.sqrt(abs((x0 - x1) ** 2 - (y0 - y1) ** 2))
+        return math.hypot(x0 - x1, y0 - y1)
     elif t > 1:
-        return math.sqrt(abs((x0 - x2) ** 2 - (y0 - y2) ** 2))
+        return math.hypot(x0 - x2, y0 - y2)
     else:
-        # Area of parallelogram formed by point1, point2, origin : base x height
-        numerator = abs((y2 - y1) * x0 - (x2 - x1) * y0 + (x2 * y1) - (y2 * x1))
-
-        # Base = distance between point1 and point2
-        denominator = math.sqrt((y2 - y1) ** 2 + (x2 - x1) ** 2)
-
-        # Distance from origin to the line segment
-        distance = numerator / denominator if denominator != 0 else 0.0
-        return distance
+        numerator = abs(dy * x0 - dx * y0 + x2 * y1 - y2 * x1)
+        return numerator / math.sqrt(base_length_squared)
 
 def getLocationName(properties: dict) -> str:
     if properties.get("alt_name"):
