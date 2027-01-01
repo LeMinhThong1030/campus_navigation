@@ -3131,6 +3131,76 @@
       "width": "3"
     },
     {
+      "from_node": "11.110641,106.617454",
+      "to_node": "11.110445,106.616512",
+      "distance": 105.13227489174052,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.110641,106.617454",
+      "to_node": "11.110444,106.616530",
+      "distance": 103.15672343661957,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.110641,106.617454",
+      "to_node": "11.110425,106.616546",
+      "distance": 101.90410561644374,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.110641,106.617454",
+      "to_node": "11.110257,106.616605",
+      "distance": 101.99207043334431,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.110641,106.617454",
+      "to_node": "11.110149,106.616643",
+      "distance": 104.03810983476961,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.110641,106.617454",
+      "to_node": "11.110127,106.616643",
+      "distance": 105.3679530136154,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.110641,106.617454",
+      "to_node": "11.110110,106.616636",
+      "distance": 107.02013606155177,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
       "from_node": "11.107183,106.613360",
       "to_node": "11.107251,106.613418",
       "distance": 9.825892991848656,

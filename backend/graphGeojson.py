@@ -266,7 +266,7 @@ def getData():
         else:
             entry_nodes = {}
             outer_ring = getOuterRing(coordinates)
-            max_dist = 10 # meters
+            max_dist = 100 if location.name == "Exhibition Hall" else 10 # meters
             for node, coord in nodes.items():
                 for ring in outer_ring:
                     dist = haversine(coord[0], coord[1], ring[1], ring[0]) * 1000
