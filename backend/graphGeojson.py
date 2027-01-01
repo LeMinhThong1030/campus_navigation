@@ -166,7 +166,7 @@ def CentroidToEdges(coord: list, refs: dict):
     return extra_edges
 
 # Snap location node to the nearest node
-def getNearestNodeId(coord: list, refs: dict = nodes) -> str:
+def getNearestNodeId(coord: list, refs: dict) -> str:
     id = getNodeId(coord)
     lat = coord[1]
     lon = coord[0]
@@ -223,6 +223,7 @@ def getData():
                 # Order the objects in a list
                 edges.append(edge)
 
+    walkway_nodes = dict(nodes)
     locations = []
     for feat in features:
         geometry = feat.get("geometry")
@@ -257,30 +258,31 @@ def getData():
             location.type = geometry["type"]
         location.osm_id = properties.get("@id", "unknown")
 
-        location.lat = centroid[0]
-        location.lon = centroid[1]
+        location.lat, location.lon = centroid
 
         if location.name in restricted_buildings:
-            location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=nodes)
-    
+            location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=walkway_nodes)
+        elif location.name == "Exhibition Hall":
+            location.node_id = getNodeId([location.lon, location.lat])
+            admin_id = "11.109910,106.615105"
+            if admin_id in nodes:
+                edges += CentroidToEdges(nodes[admin_id], refs=walkway_nodes)
         else:
             entry_nodes = {}
             wall_segments = getLineSegments(coordinates)
-            max_dist = 1.0 # meters
-
-           
-            for node_id, coord in nodes.items():
+            max_dist = 23.0 # meters
+            for node_id, coord in walkway_nodes.items():
                 dist = perpendicularDistance(
                     point1=wall_segments[0][0], 
                     point2=wall_segments[0][1], 
-                    origin=[location.lon, location.lat])
+                    origin=[coord[1], coord[0]])
 
                 
                 if dist <= max_dist:
                     entry_nodes[node_id] = coord
-                    
+                        
                 
-            location.node_id = getNodeId(coord=[location.lon, location.lat])
+            location.node_id = getNodeId([location.lon, location.lat])
             edges += CentroidToEdges(centroid, refs=entry_nodes)
         
         # Organize the objects in a list:
@@ -303,15 +305,37 @@ def perpendicularDistance(
         point1: list[float, float], 
         point2: list[float, float], 
         origin: list[float, float]) -> float:
-    x1, y1 = point1
-    x2, y2 = point2
-    x0, y0 = origin
 
-    # Calculate the distance from the origin to the line segment
-    numerator = abs((y2 - y1) * x0 - (x2 - x1) * y0 + x2 * y1 - y2 * x1)
-    denominator = math.sqrt((y2 - y1) ** 2 + (x2 - x1) ** 2)
-    distance = numerator / denominator if denominator != 0 else 0.0
-    return distance * 1000  # Convert to meters
+    # Approximate conversion factor from degrees to meters
+    meters_per_lat = 111320.0  
+
+    # Adjust for latitude
+    meters_per_lon = 111320.0 * math.cos(math.radians(origin[0]))  
+    
+    # lon, lat: converted to meters for distance calculation
+    x1, y1 = point1[0] * meters_per_lon, point1[1] * meters_per_lat
+    x2, y2 = point2[0] * meters_per_lon, point2[1] * meters_per_lat
+    x0, y0 = origin[0] * meters_per_lon, origin[1] * meters_per_lat
+
+
+    # The dot product between wall segments and point1 to origin, divided by the wall segments length
+    # to measure how far the origin from the wall
+    t = ((x2 - x1) * (x0 - x1) + (y2 - y1) * (y0 - y1)) / (((x2 - x1) + (y2 - y1)) ** 2)
+
+    if t < 0:
+        return math.sqrt(abs((x0 - x1) ** 2 - (y0 - y1) ** 2))
+    elif t > 1:
+        return math.sqrt(abs((x0 - x2) ** 2 - (y0 - y2) ** 2))
+    else:
+        # Area of parallelogram formed by point1, point2, origin : base x height
+        numerator = abs((y2 - y1) * x0 - (x2 - x1) * y0 + (x2 * y1) - (y2 * x1))
+
+        # Base = distance between point1 and point2
+        denominator = math.sqrt((y2 - y1) ** 2 + (x2 - x1) ** 2)
+
+        # Distance from origin to the line segment
+        distance = numerator / denominator if denominator != 0 else 0.0
+        return distance
 
 def getLocationName(properties: dict) -> str:
     if properties.get("alt_name"):
