@@ -106,7 +106,6 @@ def dijkstra(graph, start:str, end:str):
     if not path or path[0] != start:
         return [], 0, 0
 
-    # Replace the start_node -> end_node haversine with the sum along `path`
     m_dist = 0.0
     for a, b in zip(path, path[1:]):
         if a in nodes and b in nodes:
