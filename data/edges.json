@@ -2721,9 +2721,119 @@
       "width": "unknown"
     },
     {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.109836,106.615818",
+      "distance": 78.23940479938304,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.109843,106.615795",
+      "distance": 75.68993982704592,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.109858,106.615781",
+      "distance": 73.93773109503829,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.109963,106.615752",
+      "distance": 70.7935231211163,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.110141,106.615687",
+      "distance": 68.49718512061379,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.110156,106.615692",
+      "distance": 69.66095902482918,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.110164,106.615704",
+      "distance": 71.21071700677044,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109910,106.615105",
+      "to_node": "11.109688,106.615242",
+      "distance": 28.770406504575586,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
       "from_node": "11.108660,106.615285",
       "to_node": "11.108974,106.615238",
       "distance": 35.28729941291822,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108660,106.615285",
+      "to_node": "11.108819,106.614813",
+      "distance": 54.48865906489938,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108660,106.615285",
+      "to_node": "11.108750,106.615404",
+      "distance": 16.385888158790284,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108660,106.615285",
+      "to_node": "11.108496,106.615428",
+      "distance": 23.970881515311685,
       "osm_id": "custom",
       "covered": true,
       "highway": "footway",
@@ -2741,9 +2851,99 @@
       "width": "3"
     },
     {
+      "from_node": "11.108660,106.615285",
+      "to_node": "11.108559,106.614974",
+      "distance": 35.765670941713964,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108874,106.615914",
+      "to_node": "11.109199,106.616042",
+      "distance": 38.74152126062029,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108874,106.615914",
+      "to_node": "11.109211,106.615890",
+      "distance": 37.56202676784676,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108874,106.615914",
+      "to_node": "11.109227,106.616099",
+      "distance": 44.04787362759894,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108874,106.615914",
+      "to_node": "11.108499,106.615795",
+      "distance": 43.73288579643923,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108874,106.615914",
+      "to_node": "11.108581,106.615733",
+      "distance": 38.152973505487125,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108874,106.615914",
+      "to_node": "11.108542,106.615747",
+      "distance": 41.21036016126036,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108166,106.616257",
+      "to_node": "11.108564,106.616279",
+      "distance": 44.28123891812662,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
       "from_node": "11.108166,106.616257",
       "to_node": "11.108324,106.615863",
       "distance": 46.517321302858946,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108166,106.616257",
+      "to_node": "11.108155,106.615898",
+      "distance": 39.22688549246821,
       "osm_id": "custom",
       "covered": true,
       "highway": "footway",
@@ -2772,8 +2972,48 @@
     },
     {
       "from_node": "11.108145,106.615351",
+      "to_node": "11.108050,106.615590",
+      "distance": 28.194170125049713,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108145,106.615351",
       "to_node": "11.108350,106.615550",
       "distance": 31.545528532454377,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108145,106.615351",
+      "to_node": "11.108273,106.615579",
+      "distance": 28.698638246138394,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.107775,106.615820",
+      "to_node": "11.107680,106.615312",
+      "distance": 56.4281837610199,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.107775,106.615820",
+      "to_node": "11.107922,106.615635",
+      "distance": 25.989256973977295,
       "osm_id": "custom",
       "covered": true,
       "highway": "footway",
@@ -2792,8 +3032,58 @@
     },
     {
       "from_node": "11.107632,106.612560",
+      "to_node": "11.107796,106.612861",
+      "distance": 37.55120076349569,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.107632,106.612560",
       "to_node": "11.107291,106.612422",
       "distance": 40.793008138585385,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.107632,106.612560",
+      "to_node": "11.107775,106.612795",
+      "distance": 30.200731062513285,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.107632,106.612560",
+      "to_node": "11.107820,106.612255",
+      "distance": 39.333329109391244,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106439,106.612984",
+      "to_node": "11.106770,106.613244",
+      "distance": 46.386872533256614,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106439,106.612984",
+      "to_node": "11.106361,106.613398",
+      "distance": 45.980282986785134,
       "osm_id": "custom",
       "covered": true,
       "highway": "footway",
@@ -2812,8 +3102,48 @@
     },
     {
       "from_node": "11.106439,106.612984",
+      "to_node": "11.106612,106.612680",
+      "distance": 38.40308199382484,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106439,106.612984",
+      "to_node": "11.106739,106.613163",
+      "distance": 38.63105711078006,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106439,106.612984",
+      "to_node": "11.106333,106.613318",
+      "distance": 38.30895131920445,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106439,106.612984",
       "to_node": "11.106103,106.612887",
       "distance": 38.899641119235795,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106954,106.614828",
+      "to_node": "11.107198,106.614751",
+      "distance": 28.338325384733185,
       "osm_id": "custom",
       "covered": true,
       "highway": "footway",
@@ -2842,8 +3172,118 @@
     },
     {
       "from_node": "11.107994,106.613486",
+      "to_node": "11.107795,106.613432",
+      "distance": 22.8062015978953,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.107994,106.613486",
       "to_node": "11.107829,106.613080",
       "distance": 47.970709893676656,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108312,106.614302",
+      "to_node": "11.108130,106.614301",
+      "distance": 20.233267031841212,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108312,106.614302",
+      "to_node": "11.108155,106.614389",
+      "distance": 19.90400940870803,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.108312,106.614302",
+      "to_node": "11.108443,106.614665",
+      "distance": 42.199761252982,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109167,106.617532",
+      "to_node": "11.109436,106.618691",
+      "distance": 130.04443338616363,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109167,106.617532",
+      "to_node": "11.109436,106.618651",
+      "distance": 125.73826840562957,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109167,106.617532",
+      "to_node": "11.109394,106.618615",
+      "distance": 120.92564451207225,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109167,106.617532",
+      "to_node": "11.108869,106.617984",
+      "distance": 59.442026902751785,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109167,106.617532",
+      "to_node": "11.109298,106.616769",
+      "distance": 84.45112624628696,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109167,106.617532",
+      "to_node": "11.108388,106.617273",
+      "distance": 91.01881439729597,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.109167,106.617532",
+      "to_node": "11.108234,106.617031",
+      "distance": 117.20110751642649,
       "osm_id": "custom",
       "covered": true,
       "highway": "footway",
@@ -2864,6 +3304,56 @@
       "from_node": "11.106008,106.614163",
       "to_node": "11.106236,106.613835",
       "distance": 43.85915004844836,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106008,106.614163",
+      "to_node": "11.105885,106.613576",
+      "distance": 65.50718135820915,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106008,106.614163",
+      "to_node": "11.105716,106.613638",
+      "distance": 65.83100343217606,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106008,106.614163",
+      "to_node": "11.105582,106.613688",
+      "distance": 70.23914423373617,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106008,106.614163",
+      "to_node": "11.105916,106.613666",
+      "distance": 55.13495383723209,
+      "osm_id": "custom",
+      "covered": true,
+      "highway": "footway",
+      "surface": "paved",
+      "width": "3"
+    },
+    {
+      "from_node": "11.106008,106.614163",
+      "to_node": "11.105612,106.613770",
+      "distance": 61.46473351560684,
       "osm_id": "custom",
       "covered": true,
       "highway": "footway",

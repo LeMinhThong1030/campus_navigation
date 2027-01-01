@@ -272,15 +272,16 @@ def getData():
             wall_segments = getLineSegments(coordinates)
             max_dist = 10.0 # meters
             for node_id, coord in walkway_nodes.items():
-                dist = perpendicularDistance(
-                    point1=wall_segments[0][0], 
-                    point2=wall_segments[0][1], 
-                    origin=[coord[1], coord[0]])
+                for start, end in wall_segments:
+                    dist = perpendicularDistance(
+                        point1=start, 
+                        point2=end, 
+                        origin=[coord[1], coord[0]])
 
-                
-                if dist <= max_dist:
-                    entry_nodes[node_id] = coord
-                        
+                    
+                    if dist <= max_dist:
+                        entry_nodes[node_id] = coord
+                            
                 
             location.node_id = getNodeId([location.lon, location.lat])
             edges += CentroidToEdges(centroid, refs=entry_nodes)
@@ -309,7 +310,7 @@ def perpendicularDistance(
     # Approximate conversion factor from degrees to meters
     meters_per_lat = 111320.0
     # Adjust for latitude
-    meters_per_lon = 111320.0 * math.cos(math.radians(origin[1])) 
+    meters_per_lon = 111320.0 * math.cos(math.radians(origin[1]))
 
     # lon, lat: converted to meters for distance calculation
     x1, y1 = point1[0] * meters_per_lon, point1[1] * meters_per_lat
