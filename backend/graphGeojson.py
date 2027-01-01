@@ -262,11 +262,6 @@ def getData():
 
         if location.name in restricted_buildings:
             location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=walkway_nodes)
-        elif location.name == "Exhibition Hall":
-            location.node_id = getNodeId([location.lon, location.lat])
-            admin_id = "11.109910,106.615105"
-            if admin_id in nodes:
-                edges += CentroidToEdges(nodes[admin_id], refs=walkway_nodes)
         else:
             entry_nodes = {}
             wall_segments = getLineSegments(coordinates)
@@ -320,7 +315,7 @@ def perpendicularDistance(
 
     # The dot product between wall segments and point1 to origin, divided by the wall segments length
     # to measure how far the origin from the wall
-    t = ((x2 - x1) * (x0 - x1) + (y2 - y1) * (y0 - y1)) / (((x2 - x1) + (y2 - y1)) ** 2)
+    t = ((x2 - x1) * (x0 - x1) + (y2 - y1) * (y0 - y1)) / (((x2 - x1)  + (y2 - y1)) ** 2)
 
     if t < 0:
         return math.sqrt(abs((x0 - x1) ** 2 - (y0 - y1) ** 2))
