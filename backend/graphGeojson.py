@@ -278,6 +278,7 @@ def getData():
                 
                 if dist <= max_dist:
                     entry_nodes[node_id] = coord
+                    
                 
             location.node_id = getNodeId(coord=[location.lon, location.lat])
             edges += CentroidToEdges(centroid, refs=entry_nodes)
