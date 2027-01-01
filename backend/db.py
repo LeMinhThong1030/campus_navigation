@@ -28,5 +28,12 @@ def init_db():
         "friend_id INTEGER, " \
         "PRIMARY KEY (user_id, friend_id))"
     )
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS locations (" \
+        "user_id INTEGER PRIMARY KEY, " \
+        "lat REAL, " \
+        "lng REAL, " \
+        "updated_at INTEGER)"
+    )
     conn.commit()
     conn.close()

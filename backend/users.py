@@ -111,20 +111,40 @@ def list_friends(authorization: str = Header(default="")):
     user_id = current_user(authorization)
     conn = db.get_connection()
     rows = conn.execute(
-        "SELECT users.username FROM friends AS mine " \
+        "SELECT users.username, locations.lat, locations.lng "\
+        "FROM friends AS mine " \
         "JOIN friends AS theirs ON theirs.user_id = mine.friend_id " \
         "AND theirs.friend_id = mine.user_id " \
-        "JOIN users ON users.id = mine.friend_id " \
+        "JOIN users ON users.id = mine.friend_id "\
+        "LEFT JOIN locations ON locations.user_id = users.id "\
+        "AND locations.updated_at > ? "
         "WHERE mine.user_id = ?",
-        (user_id,),
+        (int(time.time()) - 300, user_id),
     ).fetchall()
     conn.close()
-    return [row[0] for row in rows]
+    return [{"username": r[0], "lat": r[1], "lng": r[2]} for r in rows]
 
 
 @router.post("/location")
 def update_location(location: Location, authorization: str = Header(default="")):
-    raise NotImplementedError
+    user_id = current_user(authorization)
+    conn = db.get_connection()
+    conn.execute(
+        "INSERT OR REPLACE INTO locations VALUES (?, ?, ?, ?)",
+        (user_id, location.lat, location.lng, int(time.time())),
+    )
+    conn.commit()
+    conn.close()
+    return {"ok": True}
+
+@router.delete("/location")
+def stop_sharing(authorization: str = Header(default="")):
+    user_id = current_user(authorization)
+    conn = db.get_connection()
+    conn.execute("DELETE FROM locations WHERE user_id = ?", (user_id,))
+    conn.commit()
+    conn.close()
+    return {"ok": True}
 
 router.add_api_route("/register", register, methods=["POST"], status_code=201)
 
