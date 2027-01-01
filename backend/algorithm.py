@@ -1,11 +1,8 @@
-from backend import graphGeojson
 from backend.header import OUT_FILE
+from backend.graphGeojson import edges
+from backend.weather import current
 import os
 import json
-
-graphGeojson.exportEdgesJson()
-graphGeojson.exportLocationsJson()
-graphGeojson.exportNodesJson()
 
 SURFACE_FACTORS = {
     "concrete": 1.4,
@@ -31,21 +28,10 @@ def getWeight(edge: dict, is_raining: bool=False, rain_mm: float=0.0):
         weight *= penalty
     return weight
 
-weathersPath = os.path.join(OUT_FILE, "weathers.json")
-with open(weathersPath, mode="r", encoding="utf-8") as f:
-    weathers = json.load(f).get("weathers", {})
-current = weathers.get("current")
-
-edgesPath = os.path.join(OUT_FILE, "edges.json")
-with open(edgesPath, mode="r", encoding="utf-8") as f:
-    edges = json.load(f).get("edges", [])
-
-nodesPath = os.path.join(OUT_FILE, "nodes.json")
-with open(nodesPath, mode="r", encoding="utf-8") as f:
-    nodes = json.load(f)
 
 
-is_raining = True if current["weather_code"] >= 5 else False
+
+is_raining = True if current["weather_code"] >= 51 else False
 rain_mm = current["rain"]
 def getGraph(edges=edges, is_raining: bool=is_raining, rain_mm: float=rain_mm) -> dict[str,dict[str, float]] :
     graph: dict[str, dict[str, float]] = {}
@@ -61,9 +47,9 @@ def getGraph(edges=edges, is_raining: bool=is_raining, rain_mm: float=rain_mm) -
             graph[v] = {}
 
 
-        if not graph[u].get(v) or weight < graph[u][v]:
+        if v not in graph[u] or weight < graph[u][v]:
             graph[u][v] = weight
-        if not graph[v].get(u) or weight < graph[v][u]:
+        if u not in graph[v] or weight < graph[v][u]:
             graph[v][u] = weight
 
     return graph

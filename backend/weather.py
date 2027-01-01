@@ -1,24 +1,22 @@
 from backend.header import OUT_FILE
+from backend.graphGeojson import locations
 import os
 import json
 import urllib.request
 import urllib.parse
 
-locationData = os.path.join(OUT_FILE, "locations.json")
-with open(locationData, "r", encoding="utf-8") as f:
-    locations = json.load(f).get("locations", [])
-
+lat, lon = 0.0, 0.0
 for location in locations:
     if location.get("name") == "Vietnamese German University":
         lat = location["lat"]
         lon = location["lon"]
 
 LATITUDE = lat
-LONGTITUDE = lon
+LONGITUDE = lon
 params = urllib.parse.urlencode(
     {
         "latitude": f"{LATITUDE:.6f}",
-        "longitude": f"{LONGTITUDE:.6f}",
+        "longitude": f"{LONGITUDE:.6f}",
         "current": "is_day,rain,showers,weather_code",
         "timezone": "Asia/Bangkok"
     }, safe=","
@@ -38,4 +36,8 @@ def exportWeatherJson():
 
         # Write the weather data into a json file
         json.dump(json_data, f, ensure_ascii=False, indent=2)
-    
+
+exportWeatherJson()
+with open(os.path.join(OUT_FILE, "weathers.json"), mode="r", encoding="utf-8") as f:
+    weathers = json.load(f).get("weathers", {})
+current = weathers.get("current")

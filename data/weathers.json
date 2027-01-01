@@ -1,12 +1,12 @@
 {
   "weathers": {
-    "latitude": 11.072056,
-    "longitude": 106.610466,
-    "generationtime_ms": 0.10144710540771484,
+    "latitude": 0.035149384,
+    "longitude": 0.0,
+    "generationtime_ms": 0.11491775512695312,
     "utc_offset_seconds": 25200,
     "timezone": "Asia/Bangkok",
     "timezone_abbreviation": "GMT+7",
-    "elevation": 7.0,
+    "elevation": 0.0,
     "current_units": {
       "time": "iso8601",
       "interval": "seconds",
@@ -16,12 +16,12 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2026-12-29T15:30",
+      "time": "2027-01-01T19:30",
       "interval": 900,
       "is_day": 1,
       "rain": 0.0,
       "showers": 0.0,
-      "weather_code": 1
+      "weather_code": 2
     }
   }
 }

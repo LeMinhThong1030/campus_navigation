@@ -1,18 +1,10 @@
-import json
-import os
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from backend.graphGeojson import locations, nodes
 from backend import algorithm
-from backend.header import OUT_FILE
-
 
 app = FastAPI(title="Campus Navigation API")
 
-with open(os.path.join(OUT_FILE, "locations.json"), mode="r", encoding="utf-8") as f:
-    locations = json.load(f).get("locations", [])
-
-with open(os.path.join(OUT_FILE, "nodes.json"), mode="r", encoding="utf-8") as f:
-    nodes = json.load(f)
 
 @app.get("/")
 def serve_gui():
@@ -38,12 +30,3 @@ def get_route(start:str, end:str, is_raining:bool=False, rain_mm:float=0.0):
         "path" : node_ids,
         "coordinates" : coord
     }
-
-
-def main():
-    pass
-    
-
-
-if __name__ == "__main__":
-    main()

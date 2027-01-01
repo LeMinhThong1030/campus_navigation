@@ -35,6 +35,7 @@ class Location:
 
 # Tracks for similar nodes
 nodes = {}
+entry_nodes = {}
 
 restricted_buildings = ["Central Plant", "Solar Pannel Field", "Sports Hall"]
 
@@ -145,39 +146,24 @@ def getNodeId(coord: list) -> str:
     return id
 
 # Connected centroid of assigned buildings to its nearest node, and update edges data
-def CentroidToEdges(coord: list):
+def CentroidToEdges(coord: list, refs: dict=entry_nodes):
     lat, lon = coord[0], coord[1]
     centroid_id = getNodeId([lon, lat])
-    # nodes[centroid_id] = [lat, lon]  # add centroid so coordinates lookup works
-    # nearest_node = nodes[getNearestNodeId([lon, lat])]
-    # max_dist_m = haversine(lat, lon, nearest_node[0], nearest_node[1]) * 1000 * 1.2
-   
-    # 1. Find the closest REAL walkway node BEFORE adding the centroid
-    nearest_id = getNearestNodeId([lon, lat], refs=nodes)
-    nearest_coord = nodes[nearest_id]
-
-    # Calculate max_dist based on closest node scaled by 50%
-    max_dist = haversine(lat, lon, nearest_coord[0], nearest_coord[1]) * 1000 * 1.5
-
     nodes[centroid_id] = [lat, lon]
 
     extra_edges = []
-    for node_id, node_coord in list(nodes.items()):
-        if node_id == centroid_id:
-            continue
-        dist = haversine(lat, lon, node_coord[0], node_coord[1]) * 1000
-        if dist <= max_dist:
-            extra_edge = Edge()
-            extra_edge.from_node = centroid_id
-            extra_edge.to_node = node_id
-            extra_edge.distance = dist
-            extra_edge.osm_id = "custom"
-            extra_edge.covered = True
-            extra_edge.highway = "footway"
-            extra_edge.surface = "paved"
-            extra_edge.width = "3"
-            extra_edges.append(extra_edge)
-    
+    for node, coord in entry_nodes.items():
+        dist = haversine(lat, lon, coord[0], coord[1]) * 1000
+        extra_edge = Edge()
+        extra_edge.from_node = centroid_id
+        extra_edge.to_node = node
+        extra_edge.distance = dist
+        extra_edge.osm_id = "custom"
+        extra_edge.covered = True
+        extra_edge.highway = "footway"
+        extra_edge.surface = "paved"
+        extra_edge.width = "3"
+        extra_edges.append(extra_edge)
 
     return extra_edges
 
@@ -280,12 +266,30 @@ def getData():
             location.node_id = getNearestNodeId(coord=[location.lon, location.lat], refs=nodes)
         # Connect centroid to the nearest node if no inner path are listed.
         else:
+            outer_ring = getOuterRing(coordinates)
+            max_dist = 0.5 # meters
+            for node, coord in nodes.items():
+                for ring in outer_ring:
+                    dist = haversine(coord[0], coord[1], ring[1], ring[0]) * 1000
+                    if dist <= max_dist:
+                        entry_nodes[node] = coord
+            
             location.node_id = getNodeId(coord=[location.lon, location.lat])
             edges += CentroidToEdges(centroid)
         
         # Organize the objects in a list:
         locations.append(location)
+    
     return edges, locations
+
+        
+def getOuterRing(polygons: list) -> list:
+    outer_ring = []
+    for poly in polygons:
+        for ring in poly:
+            outer_ring.append(ring)
+
+    return outer_ring 
 
 def getLocationName(properties: dict) -> str:
     if properties.get("alt_name"):
@@ -317,3 +321,17 @@ def exportNodesJson(outPath=OUT_FILE):
     filePath = os.path.join(outPath, "nodes.json")
     with open(filePath, "w", encoding="utf-8") as f:
         json.dump(nodes, f, ensure_ascii=False, indent=2)
+
+
+exportEdgesJson()
+exportLocationsJson()
+exportNodesJson()
+
+with open(os.path.join(OUT_FILE, "edges.json"), mode="r", encoding="utf-8") as f:
+    edges = json.load(f).get("edges", [])
+
+with open(os.path.join(OUT_FILE, "locations.json"), mode="r", encoding="utf-8") as f:
+    locations = json.load(f).get("locations", [])
+
+with open(os.path.join(OUT_FILE, "nodes.json"), mode="r", encoding="utf-8") as f:
+    nodes = json.load(f)
