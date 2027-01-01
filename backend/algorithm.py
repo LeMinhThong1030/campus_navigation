@@ -7,15 +7,15 @@ import os
 import json
 
 SURFACE_FACTORS = {
-    "concrete": 1.4,
-    "unknown": 1.0
+    "concrete": 1.0,
+    "unknown": 1.5
 }
 
 HIGHWAY_FACTORS = {
     "footway": 1.0,
-    "path": 1.8,
-    "service": 1.4,
-    "custom": 1.0
+    "path": 1.0,
+    "service": 1.0,
+    "custom": 2.0
 }
 
 def getWeight(edge: dict, is_raining: bool=False, rain_mm: float=0.0):
