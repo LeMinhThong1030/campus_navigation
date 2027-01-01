@@ -1,4 +1,5 @@
 :root {
+<<<<<<< Updated upstream
 }
 
 #map {
@@ -22,4 +23,138 @@
 }
 
 @media (max-width: 768px) {
+=======
+  --ink: #16233a;
+  --paper: #ffffff;
+  --blue: #0b4f8a;
+  --orange: #f28c28;
+  --line: #c9d3df;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; height: 100%; }
+body { font: 16px/1.4 "Be Vietnam Pro", system-ui, sans-serif; color: var(--ink); }
+
+#map { position: fixed; inset: 0; }
+
+#search, #route, #message, #locate {
+  position: fixed;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgb(22 35 58 / 0.25);
+}
+
+/* Styled like a campus direction sign */
+#search {
+  top: 12px;
+  left: 12px;
+  width: 340px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  padding: 12px;
+  background: var(--blue);
+  color: var(--paper);
+  border-bottom: 5px solid var(--orange);
+  border-radius: 8px;
+}
+
+input, button { font: inherit; }
+input:not([type="checkbox"]) {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+button {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+button.primary, #locate[aria-pressed="true"] {
+  background: var(--orange);
+  border-color: var(--orange);
+  font-weight: 600;
+}
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.row { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+.check { margin-right: auto; }
+#weather { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+
+#locate { right: 12px; bottom: calc(32px + env(safe-area-inset-bottom)); }
+body.has-route #locate { bottom: calc(132px + env(safe-area-inset-bottom)); }
+
+#route {
+  left: 12px;
+  right: 12px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  max-width: 420px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+#route p { margin: 0; }
+#eta { font-size: 20px; font-weight: 700; }
+#note { font-size: 14px; }
+
+#message {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+}
+#message.error { background: #a32020; }
+
+.popup-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+@media (max-width: 600px) {
+  #search {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+}
+
+#suggestions {
+  grid-column: 1 / -1;
+  max-height: 200px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--paper);
+  border-radius: 4px;
+}
+#suggestions button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); }
+#go:disabled { cursor: wait; opacity: 0.8; }
+#edit { display: none; }
+.leaflet-tooltip.name { font: 600 12px "Be Vietnam Pro", system-ui, sans-serif; color: var(--ink); padding: 2px 6px; }
+.far .leaflet-tooltip.name { display: none; }
+.pin { display: grid; place-items: center; border: 3px solid #fff; border-radius: 50%; color: #fff; font-weight: 700; background: var(--blue); box-shadow: 0 2px 6px rgb(0 0 0 / 0.4); }
+.pin-B { background: #d9361e; }
+
+@media (max-width: 600px) {
+  .compact #search label:not(.check), .compact #from, .compact #to,
+  .compact #swap, .compact #go, .compact #weather { display: none; }
+  .compact #edit { display: inline-block; }
+>>>>>>> Stashed changes
 }

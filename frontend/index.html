@@ -2,8 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+<<<<<<< Updated upstream
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VGU Campus Navigation</title>
+=======
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>VGU Campus Navigation</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" />
+>>>>>>> Stashed changes
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -13,12 +20,43 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+<<<<<<< Updated upstream
     <div id="map"></div>
     <div id="search"></div>
     <div id="details"></div>
     <div id="route"></div>
     <div id="social"></div>
     <div id="message"></div>
+=======
+    <main id="map" aria-label="Campus map"></main>
+
+    <form id="search" autocomplete="off">
+      <label for="from">From</label>
+      <input id="from" placeholder="Building or My location" />
+      <label for="to">To</label>
+      <input id="to" placeholder="Where are you going?" />
+      <ul id="suggestions" hidden></ul>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="covered" /> Covered paths</label>
+        <button type="button" id="swap">Swap</button>
+        <button type="submit" class="primary" id="go">Show route</button>
+        <button type="button" id="edit">Edit route</button>
+      </div>
+      <p id="weather" hidden></p>
+    </form>
+
+    <button type="button" id="locate" aria-pressed="false">My location</button>
+
+    <section id="route" aria-live="polite" hidden>
+      <div>
+        <p id="eta"></p>
+        <p id="note"></p>
+      </div>
+      <button type="button" id="clear">Clear</button>
+    </section>
+
+    <div id="message" role="status" hidden></div>
+>>>>>>> Stashed changes
 
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -28,8 +66,13 @@
     <script src="js/api.js"></script>
     <script src="js/messages.js"></script>
     <script src="js/gps.js"></script>
+<<<<<<< Updated upstream
     <script src="js/app.js"></script>
     <script src="js/routing.js"></script>
     <script src="js/social.js"></script>
+=======
+    <script src="js/routing.js"></script>
+    <script src="js/app.js"></script>
+>>>>>>> Stashed changes
   </body>
 </html>
