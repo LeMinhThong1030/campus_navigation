@@ -120,9 +120,9 @@ def dijkstra(graph, start:str, end:str):
 def calculateETA(distances, is_raining=False):
     # Average walking speed in meters per second
     if is_raining:
-        average_walking_speed = 1.2  # Reduce speed by 10% in rain
-    
-    average_walking_speed = 1.4  # m/s
+        average_walking_speed = 1.2 # m/s when raining
+    else:
+        average_walking_speed = 1.4  # m/s
     # Calculate ETA in seconds
     eta_seconds = distances / average_walking_speed
 
