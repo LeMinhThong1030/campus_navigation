@@ -265,13 +265,17 @@ def getData():
         # Connect centroid to the nearest node if no inner path are listed.
         else:
             entry_nodes = {}
-            outer_ring = getOuterRing(coordinates)
-            max_dist = 100 if location.name == "Exhibition Hall" else 10 # meters
-            for node, coord in nodes.items():
-                for ring in outer_ring:
-                    dist = haversine(coord[0], coord[1], ring[1], ring[0]) * 1000
-                    if dist <= max_dist:
-                        entry_nodes[node] = coord
+            wall_segments = getLineSegments(coordinates)
+
+            max_dist = 5.0 # meters
+            for node_id, coord in nodes.items():
+                dist = perpendicularDistance(
+                    point1=wall_segments[0][0], 
+                    point2=wall_segments[0][1], 
+                    origin=[location.lon, location.lat])
+
+                if dist <= max_dist:
+                    entry_nodes[node_id] = coord
             
             location.node_id = getNodeId(coord=[location.lon, location.lat])
             edges += CentroidToEdges(centroid, refs=entry_nodes)
@@ -280,15 +284,31 @@ def getData():
         locations.append(location)
     
     return edges, locations
-
         
-def getOuterRing(polygons: list) -> list:
+def getLineSegments(polygons: list) -> list:
     outer_ring = []
     poly = polygons[0]
     for ring in poly:
         outer_ring.append(ring)
 
-    return outer_ring 
+    segments = []
+    for segment in zip(outer_ring, outer_ring[1:]):
+        segments.append(segment)
+    return segments
+
+def perpendicularDistance(
+        point1: list[float, float], 
+        point2: list[float, float], 
+        origin: list[float, float]) -> float:
+    x1, y1 = point1
+    x2, y2 = point2
+    x0, y0 = origin
+
+    # Calculate the distance from the origin to the line segment
+    numerator = abs((y2 - y1) * x0 - (x2 - x1) * y0 + x2 * y1 - y2 * x1)
+    denominator = math.sqrt((y2 - y1) ** 2 + (x2 - x1) ** 2)
+    distance = numerator / denominator if denominator != 0 else 0.0
+    return distance * 1000  # Convert to meters
 
 def getLocationName(properties: dict) -> str:
     if properties.get("alt_name"):
