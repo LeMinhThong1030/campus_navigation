@@ -1,3 +1,5 @@
+from importlib.resources import path
+
 from backend.header import OUT_FILE
 from backend.graphGeojson import edges, nodes, haversine
 from backend.weather import current
@@ -10,10 +12,10 @@ SURFACE_FACTORS = {
 }
 
 HIGHWAY_FACTORS = {
-    "footway": 2.0,
+    "footway": 1.0,
     "path": 1.8,
-    "service": 1.8,
-    "custom": 0.5
+    "service": 1.4,
+    "custom": 1.0
 }
 
 def getWeight(edge: dict, is_raining: bool=False, rain_mm: float=0.0):
@@ -102,20 +104,25 @@ def dijkstra(graph, start:str, end:str):
 
     #Check if found no path (path is empty) or start == end
     if not path or path[0] != start:
-        return [], 0
+        return [], 0, 0
 
-    start_node = nodes.get(start)
-    end_node = nodes.get(end)
-    lat1, lon1 = start_node[0], start_node[1]
-    lat2, lon2 = end_node[0], end_node[1]
-    m_dist = haversine(lat1, lon1, lat2, lon2) * 1000  # Convert km to meters
-    eta = calculateETA(m_dist)
-    return path, m_dist, eta
+    # Replace the start_node -> end_node haversine with the sum along `path`
+    m_dist = 0.0
+    for a, b in zip(path, path[1:]):
+        if a in nodes and b in nodes:
+            lat1, lon1 = nodes[a]
+            lat2, lon2 = nodes[b]
+            m_dist += haversine(lat1, lon1, lat2, lon2) * 1000
 
-def calculateETA(distances):
+    eta = calculateETA(m_dist, is_raining=is_raining)
+    return path, round(m_dist, 1), eta
+
+def calculateETA(distances, is_raining=False):
     # Average walking speed in meters per second
+    if is_raining:
+        average_walking_speed = 1.2  # Reduce speed by 10% in rain
+    
     average_walking_speed = 1.4  # m/s
-
     # Calculate ETA in seconds
     eta_seconds = distances / average_walking_speed
 
