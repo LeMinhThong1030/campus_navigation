@@ -20,6 +20,10 @@
     <label><input type="checkbox" id="raining" /> Raining</label>
     <input type="number" id="rainMm" value="0" min="0" step="0.5" style="width: 70px;" title="Rain (mm)" />
     <button onclick="findRoute()">Find Route</button>
+    <label><input type="checkbox" id="raining" /> Raining</label>
+    <input type="number" id="rainMm" value="0" min="0" step="0.5" style="width: 70px;" title="Rain (mm)" />
+    <button onclick="findRoute()">Find Route</button>
+    <button id="gps" onclick="toggleGPS()">Use my GPS</button>
     <span id="status"></span>
   </div>
   <div id="map"></div>
@@ -32,10 +36,14 @@
     }).addTo(map);
 
     let routeLayer = null;
+    let places = [];
+    let watchId = null;
+    let gpsDot = null;
 
     async function loadLocations() {
       const res = await fetch("/locations");
       const { locations } = await res.json();
+      places = locations;
       const startSel = document.getElementById("start");
       const endSel = document.getElementById("end");
 
@@ -71,6 +79,49 @@
       routeLayer = L.polyline(data.coordinates, { color: isRaining ? "#1d4ed8" : "#16a34a", weight: 5 }).addTo(map);
       map.fitBounds(routeLayer.getBounds(), { padding: [40, 40] });
       status.textContent = `Distance: ${data.distance}, nodes: ${data.node_count}, ETA: ${data.eta} min`;
+    }
+
+    function toggleGPS() {
+      const button = document.getElementById("gps");
+
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        if (gpsDot) gpsDot.remove();
+        gpsDot = null;
+        button.textContent = "Use my GPS";
+        return;
+      }
+
+      button.textContent = "Stop GPS"
+      watchId = navigator.geolocation.watchPosition((position) => {
+        const here = [position.coords.latitude, position.coords.longitude];
+
+        if (gpsDot) {
+          gpsDot.setlatLng(here);
+          return;
+        }
+        gpsDot = L.circleMarker(here, { radius: 8, color: "#d9361e" }).addTo(map);
+
+        let nearest = null;
+        let best = Infinity;
+        for (const place of places) {
+          const metres = map.distance(here, [place.lat, place.lon]);
+          if (metres < best) {
+            best = metres;
+            nearest = place;
+          }
+        }
+
+        const status = document.getElementById("status");
+        if (!nearest || best > 1500) {
+          status.textContent = "You seem to be off campus.";
+          return;
+        }
+        document.getElementById("start").value = nearest.node_id;
+        status.textContent = 'Start set to ${nearest.name}';
+        map.panTo(here);
+      });
     }
 
     loadLocations();
