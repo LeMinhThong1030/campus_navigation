@@ -35,7 +35,7 @@ class Location:
 
 # Tracks for similar nodes
 nodes = {}
-restricted_buildings = ["Central Plant", "Solar Pannel Field", "Sports Hall"]
+restricted_buildings = ["Central Plant", "Solar Pannel Field", "Sports Hall", "Football Field"]
 
 # Calculate distance between two adjacent points
 def haversine(lat1, lon1, lat2, lon2):
@@ -270,7 +270,7 @@ def getData():
         else:
             entry_nodes = {}
             wall_segments = getLineSegments(coordinates)
-            max_dist = 20.0 # meters
+            max_dist = 10.0 # meters
             for node_id, coord in walkway_nodes.items():
                 for start, end in wall_segments:
                     dist = perpendicularDistance(
