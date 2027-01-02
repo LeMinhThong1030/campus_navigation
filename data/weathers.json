@@ -2,7 +2,7 @@
   "weathers": {
     "latitude": 0.035149384,
     "longitude": 0.0,
-    "generationtime_ms": 0.110626220703125,
+    "generationtime_ms": 0.07104873657226562,
     "utc_offset_seconds": 25200,
     "timezone": "Asia/Bangkok",
     "timezone_abbreviation": "GMT+7",
@@ -16,12 +16,12 @@
       "weather_code": "wmo code"
     },
     "current": {
-      "time": "2027-01-02T03:30",
+      "time": "2027-01-02T12:15",
       "interval": 900,
       "is_day": 0,
       "rain": 0.0,
       "showers": 0.0,
-      "weather_code": 3
+      "weather_code": 2
     }
   }
 }

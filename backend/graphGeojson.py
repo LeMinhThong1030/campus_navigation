@@ -313,25 +313,25 @@ def perpendicularDistance(
     meters_per_lon = 111320.0 * math.cos(math.radians(origin[1]))
 
     # lon, lat: converted to meters for distance calculation
-    x1, y1 = point1[0] * meters_per_lon, point1[1] * meters_per_lat
-    x2, y2 = point2[0] * meters_per_lon, point2[1] * meters_per_lat
-    x0, y0 = origin[0] * meters_per_lon, origin[1] * meters_per_lat
+    Ax, Ay = point1[0] * meters_per_lon, point1[1] * meters_per_lat
+    Bx, By = point2[0] * meters_per_lon, point2[1] * meters_per_lat
+    Px, Py = origin[0] * meters_per_lon, origin[1] * meters_per_lat
 
-    dx, dy = x2 - x1, y2 - y1
-    base_length_squared = dx * dx + dy * dy
+    ABx, ABy = Bx - Ax, By - Ay
+    base_length_squared = ABx ** 2 + ABy ** 2
     if base_length_squared == 0:
-        return math.hypot(x0 - x1, y0 - y1)
+        return math.hypot(Px - Ax, Py - Ay)
 
     # Normalized scalar projection -> interpolation parameter t
-    t = (dx * (x0 - x1) + dy * (y0 - y1)) / base_length_squared
+    t = (ABx * (Px - Ax) + ABy * (Py - By)) / base_length_squared
 
     # Clamp projection
     if t < 0:
-        return math.hypot(x0 - x1, y0 - y1)
+        return math.hypot(Px - Ax, Py - Ay)
     elif t > 1:
-        return math.hypot(x0 - x2, y0 - y2)
+        return math.hypot(Px - Bx, Py - By)
     else:
-        numerator = abs(dy * x0 - dx * y0 + x2 * y1 - y2 * x1)
+        numerator = abs(ABy * Px - ABx * Py + Bx * Ay - By * Ax)
         return numerator / math.sqrt(base_length_squared)
 
 def getLocationName(properties: dict) -> str:
