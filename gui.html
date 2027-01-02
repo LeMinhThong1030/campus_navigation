@@ -20,6 +20,7 @@
     <label><input type="checkbox" id="raining" /> Raining</label>
     <input type="number" id="rainMm" value="0" min="0" step="0.5" style="width: 70px;" title="Rain (mm)" />
     <button onclick="findRoute()">Find Route</button>
+    <button id="gps" onclick="toggleGPS()">Use my GPS</button>
     <span id="status"></span>
   </div>
   <div id="map"></div>
@@ -32,10 +33,14 @@
     }).addTo(map);
 
     let routeLayer = null;
+    let places = [];
+    let watchId = null;
+    let gpsDot = null;
 
     async function loadLocations() {
       const res = await fetch("/locations");
       const { locations } = await res.json();
+      places = locations;
       const startSel = document.getElementById("start");
       const endSel = document.getElementById("end");
 
@@ -72,8 +77,103 @@
       map.fitBounds(routeLayer.getBounds(), { padding: [40, 40] });
       status.textContent = `Distance: ${data.distance}, nodes: ${data.node_count}, ETA: ${data.eta} min`;
     }
-
     loadLocations();
+
+    function toggleGPS() {
+      const button = document.getElementById("gps");
+      const status = document.getElementById("status");
+
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        if (gpsDot) {
+          map.removeLayer(gpsDot);
+          gpsDot = null;
+        }
+        button.textContent = "Use my GPS";
+        status.textContent = "GPS stopped"
+        return;
+      }
+
+      button.textContent = "Stop GPS"
+      status.textConent = "Locating...";
+      watchId = navigator.geolocation.watchPosition(
+
+        // Position tracking
+        (position) => {
+        
+        // Constantly update position
+        const here = [position.coords.latitude, position.coords.longitude];
+        
+        // Snap gpt dot to the current position
+        if (gpsDot) {
+          gpsDot.setLatLng(here);
+          return;
+        }
+
+        // If not defined, define gpsDot
+        gpsDot = L.circleMarker(here, { radius: 8, color: "#d9361e" }).addTo(map);
+
+        // Loop through places fetched from locations.json
+        // Calculate their distance to gps and pick the closest building node.
+        let nearest = null;
+        let best = Infinity;
+        for (const place of places) {
+          const metres = map.distance(here, [place.lat, place.lon]);
+          if (metres < best) {
+            best = metres;
+            nearest = place;
+          }
+        }
+
+        // If found no nearby building,
+        // or the distance to the starting building is over 1500 meters,
+        // abort.
+        if (!nearest || best > 1500) {
+          status.textContent = "You seem to be off campus.";
+          return;
+        }
+        
+        // Snap start to the nearest node based on GPS
+        document.getElementById("start").value = nearest.node_id;
+        status.textContent = 'Start set to ${nearest.name}';
+      },
+
+      // Errors Handling
+      (error) => 
+      // Clear out draw objects on map and reset gpsDot
+      {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        if (gpsDot) {
+          map.removeLayer(gpsDot);
+          gpsDot = null;
+        }
+        button.textContent = "Use my GPS";
+
+        // Feedback for error cases
+        if (error.code === error.PERMISSION_DENIED) {
+          status.textContent = "Location permission denied.";
+          } 
+        else if (error.code === error.POSITION_UNAVAILABLE) {
+          status.textContent = "Location unavailable.";
+          } 
+        else if (error.code === error.TIMEOUT) {
+          status.textContent = "Location request timed out.";
+        } 
+        else {
+          status.textContent = "Could not get your location.";
+        }
+      },
+      {
+        enableHighAccuracy: false, // Ask for precise fix of GPS
+        timeout: 10000, // Wait 10 seconds before trigger TIMEOUT
+        maximumAge: 5000 // Reuse cached GPS that are 5 seconds old
+      }
+    );
+    }
+
+    
   </script>
 </body>
 </html>
